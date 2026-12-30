@@ -1,0 +1,2912 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>HotelHub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8F%A8%3C/text%3E%3C/svg%3E">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg2: #111;
+            --card: #151515;
+            --card2: #1c1c1c;
+            --line: #2b2619;
+            --gold: #d4af37;
+            --gold2: #f2d675;
+            --gold3: #a8841c;
+            --text: #f4efe1;
+            --muted: #a89f89;
+            --ok: #3ecf8e;
+            --bad: #ef5b5b;
+            --warn: #f0b429;
+            --r: 16px;
+            --shadow: 0 12px 40px rgba(0,0,0,.55)
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter','Cairo',sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden
+        }
+
+        html[lang=ar] body {
+            font-family: 'Cairo','Inter',sans-serif
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display','Cairo',serif;
+            font-weight: 700;
+            line-height: 1.25
+        }
+
+        html[lang=ar] h1, html[lang=ar] h2, html[lang=ar] h3, html[lang=ar] h4 {
+            font-family: 'Cairo',sans-serif
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        img {
+            display: block;
+            max-width: 100%
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+            color: inherit
+        }
+
+        input, select, textarea {
+            font: inherit;
+            color: inherit
+        }
+
+        body.noscroll {
+            overflow: hidden
+        }
+
+        main#app {
+            flex: 1
+        }
+
+        .container {
+            width: min(1200px,92%);
+            margin-inline: auto
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .s {
+            font-size: .82rem
+        }
+
+        .gold {
+            color: var(--gold)
+        }
+
+        .page {
+            animation: fadeUp .45s ease both
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px)
+            }
+
+            to {
+                opacity: 1;
+                transform: none
+            }
+        }
+        /* buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: .2s;
+            border: 1px solid transparent;
+            white-space: nowrap
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));
+            color: #1a1400;
+            box-shadow: 0 6px 20px rgba(212,175,55,.25)
+        }
+
+            .btn-gold:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 28px rgba(212,175,55,.4)
+            }
+
+        .btn-outline {
+            border-color: var(--gold3);
+            color: var(--gold2)
+        }
+
+            .btn-outline:hover {
+                background: rgba(212,175,55,.1)
+            }
+
+        .btn-danger {
+            border-color: #6b2a2a;
+            color: #ff8d8d
+        }
+
+            .btn-danger:hover {
+                background: rgba(239,91,91,.12)
+            }
+
+        .btn-sm {
+            padding: 7px 14px;
+            font-size: .85rem;
+            border-radius: 10px
+        }
+
+        .btn-lg {
+            padding: 15px 30px;
+            font-size: 1.05rem
+        }
+
+        .btn[disabled] {
+            opacity: .45;
+            pointer-events: none
+        }
+
+        .btn-block {
+            width: 100%
+        }
+        /* nav */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(10,10,10,.88);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .nav-in {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            height: 70px
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Playfair Display',serif;
+            font-size: 1.45rem;
+            font-weight: 700
+        }
+
+            .logo b {
+                color: var(--gold)
+            }
+
+        .logo-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg,var(--gold2),var(--gold3));
+            color: #1a1400;
+            font-weight: 800
+        }
+
+        .links {
+            display: flex;
+            gap: 6px;
+            margin-inline-start: 20px
+        }
+
+            .links a {
+                padding: 8px 14px;
+                border-radius: 10px;
+                color: var(--muted);
+                font-weight: 500;
+                transition: .2s
+            }
+
+                .links a:hover, .links a.act {
+                    color: var(--gold2);
+                    background: rgba(212,175,55,.08)
+                }
+
+        .nav-right {
+            margin-inline-start: auto;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .lang {
+            padding: 7px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            color: var(--gold2);
+            font-weight: 600
+        }
+
+            .lang:hover {
+                border-color: var(--gold)
+            }
+
+        .burger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--gold2)
+        }
+
+        .umenu {
+            position: relative
+        }
+
+        .ubtn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 5px 12px 5px 5px;
+            border: 1px solid var(--line);
+            border-radius: 30px
+        }
+
+        html[dir=rtl] .ubtn {
+            padding: 5px 5px 5px 12px
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg,var(--gold2),var(--gold3));
+            color: #1a1400;
+            display: grid;
+            place-items: center;
+            font-weight: 700
+        }
+
+        .udrop {
+            position: absolute;
+            inset-inline-end: 0;
+            top: 120%;
+            min-width: 200px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 8px;
+            display: none;
+            box-shadow: var(--shadow)
+        }
+
+            .udrop.open {
+                display: block
+            }
+
+            .udrop a, .udrop button {
+                display: block;
+                width: 100%;
+                text-align: start;
+                padding: 10px 12px;
+                border-radius: 9px;
+                color: var(--text)
+            }
+
+                .udrop a:hover, .udrop button:hover {
+                    background: rgba(212,175,55,.1)
+                }
+
+            .udrop .who {
+                padding: 8px 12px;
+                border-bottom: 1px solid var(--line);
+                margin-bottom: 6px
+            }
+
+        .rolebadge {
+            display: inline-block;
+            font-size: .7rem;
+            padding: 2px 8px;
+            border-radius: 20px;
+            background: rgba(212,175,55,.15);
+            color: var(--gold2);
+            margin-top: 3px
+        }
+        /* hero */
+        .hero {
+            position: relative;
+            min-height: 640px;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(#0a0a0a,#1a1405),var(--hero) center/cover;
+            background-image: linear-gradient(180deg,rgba(10,10,10,.55),rgba(10,10,10,.92)),var(--hero);
+            background-size: cover;
+            background-position: center
+        }
+
+        .hero-in {
+            padding: 80px 0 60px;
+            text-align: center
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--gold2);
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            font-size: .8rem;
+            border: 1px solid var(--gold3);
+            padding: 6px 16px;
+            border-radius: 30px;
+            margin-bottom: 22px
+        }
+
+        html[lang=ar] .eyebrow {
+            letter-spacing: 0
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem,5.5vw,4.2rem);
+            max-width: 900px;
+            margin: 0 auto 16px
+        }
+
+            .hero h1 em {
+                font-style: normal;
+                background: linear-gradient(90deg,var(--gold2),var(--gold));
+                -webkit-background-clip: text;
+                background-clip: text;
+                color: transparent
+            }
+
+        .hero p {
+            color: #d8d0b9;
+            max-width: 640px;
+            margin: 0 auto 34px;
+            font-size: 1.1rem
+        }
+
+        .search {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr .7fr auto;
+            gap: 12px;
+            background: rgba(18,18,18,.92);
+            border: 1px solid var(--gold3);
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            text-align: start;
+            max-width: 1050px;
+            margin: auto;
+            align-items: end
+        }
+
+            .search label {
+                display: grid;
+                gap: 5px;
+                font-size: .78rem;
+                color: var(--gold2);
+                text-transform: uppercase;
+                letter-spacing: .06em
+            }
+
+        html[lang=ar] .search label {
+            letter-spacing: 0
+        }
+
+        .search input, .search select, .field {
+            background: #0d0d0d;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 14px;
+            width: 100%;
+            outline: none;
+            color: var(--text)
+        }
+
+            .search input:focus, .search select:focus, .field:focus {
+                border-color: var(--gold)
+            }
+
+        input[type=date] {
+            color-scheme: dark
+        }
+        /* sections */
+        .sec {
+            padding: 70px 0
+        }
+
+        .sec-head {
+            text-align: center;
+            margin-bottom: 38px
+        }
+
+            .sec-head h2 {
+                font-size: clamp(1.7rem,3.5vw,2.5rem);
+                margin-bottom: 8px
+            }
+
+                .sec-head h2::after {
+                    content: "";
+                    display: block;
+                    width: 70px;
+                    height: 3px;
+                    background: linear-gradient(90deg,var(--gold2),var(--gold3));
+                    margin: 14px auto 0;
+                    border-radius: 3px
+                }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(310px,1fr));
+            gap: 26px
+        }
+
+        .dgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+            gap: 20px
+        }
+        /* hotel card */
+        .hcard {
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            overflow: hidden;
+            transition: .3s
+        }
+
+            .hcard:hover {
+                transform: translateY(-6px);
+                border-color: var(--gold3);
+                box-shadow: 0 18px 44px rgba(212,175,55,.12)
+            }
+
+        .himg {
+            position: relative;
+            aspect-ratio: 16/11;
+            overflow: hidden;
+            background: #1b1b1b
+        }
+
+            .himg img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: .6s
+            }
+
+        .hcard:hover .himg img {
+            transform: scale(1.08)
+        }
+
+        .hstars {
+            position: absolute;
+            top: 12px;
+            inset-inline-start: 12px;
+            background: rgba(10,10,10,.75);
+            color: var(--gold2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: .8rem;
+            backdrop-filter: blur(6px)
+        }
+
+        .hbody {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1
+        }
+
+            .hbody h3 {
+                font-size: 1.25rem
+            }
+
+        .loc {
+            color: var(--muted);
+            font-size: .9rem
+        }
+
+        .hdesc {
+            color: #cfc7b1;
+            font-size: .9rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+
+        .chip {
+            font-size: .75rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background: rgba(212,175,55,.08);
+            border: 1px solid var(--line);
+            color: var(--gold2)
+        }
+
+        .hfoot {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid var(--line)
+        }
+
+        .from b {
+            font-size: 1.4rem;
+            color: var(--gold2)
+        }
+
+        .from small {
+            color: var(--muted)
+        }
+        /* destinations */
+        .dest {
+            position: relative;
+            aspect-ratio: 3/4;
+            border-radius: var(--r);
+            overflow: hidden;
+            display: block;
+            border: 1px solid var(--line)
+        }
+
+            .dest img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: .6s
+            }
+
+            .dest:hover img {
+                transform: scale(1.1)
+            }
+
+            .dest::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg,transparent 40%,rgba(0,0,0,.88))
+            }
+
+            .dest div {
+                position: absolute;
+                bottom: 18px;
+                inset-inline: 18px;
+                z-index: 2
+            }
+
+            .dest h3 {
+                font-size: 1.4rem
+            }
+
+            .dest span {
+                color: var(--gold2);
+                font-size: .85rem
+            }
+        /* features */
+        .feat {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 28px;
+            text-align: center;
+            transition: .3s
+        }
+
+            .feat:hover {
+                border-color: var(--gold3);
+                transform: translateY(-4px)
+            }
+
+            .feat .ico {
+                font-size: 2.2rem;
+                width: 70px;
+                height: 70px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                margin: 0 auto 14px;
+                background: rgba(212,175,55,.1);
+                border: 1px solid var(--gold3)
+            }
+
+            .feat h4 {
+                margin-bottom: 6px;
+                font-size: 1.1rem
+            }
+
+        .strip {
+            background: linear-gradient(135deg,#1a1405,#0f0c03);
+            border-block: 1px solid var(--gold3);
+            padding: 36px 0
+        }
+
+            .strip .container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit,minmax(160px,1fr));
+                gap: 20px;
+                text-align: center
+            }
+
+            .strip b {
+                display: block;
+                font-size: 2.2rem;
+                font-family: 'Playfair Display',serif;
+                color: var(--gold2)
+            }
+
+        .cta {
+            margin: 70px auto;
+            border-radius: 24px;
+            padding: 60px 30px;
+            text-align: center;
+            background: linear-gradient(135deg,rgba(212,175,55,.18),rgba(10,10,10,.2)),var(--card);
+            border: 1px solid var(--gold3)
+        }
+
+            .cta h2 {
+                margin-bottom: 10px;
+                font-size: 2rem
+            }
+
+            .cta p {
+                color: var(--muted);
+                margin-bottom: 24px
+            }
+        /* list page */
+        .pagehead {
+            padding: 46px 0 24px
+        }
+
+            .pagehead h1 {
+                font-size: 2.2rem
+            }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 28px;
+            align-items: start;
+            padding-bottom: 60px
+        }
+
+        .filters {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 22px;
+            display: grid;
+            gap: 16px;
+            position: sticky;
+            top: 90px
+        }
+
+            .filters label, .form label {
+                display: grid;
+                gap: 6px;
+                font-size: .82rem;
+                color: var(--muted)
+            }
+
+            .filters .field, .form .field {
+                padding: 10px 13px
+            }
+
+        .rescount {
+            margin-bottom: 16px;
+            color: var(--muted)
+        }
+
+        .empty {
+            text-align: center;
+            padding: 70px 20px;
+            color: var(--muted)
+        }
+
+        .empty-ico {
+            font-size: 3.4rem;
+            margin-bottom: 10px
+        }
+
+        .empty h2 {
+            color: var(--text);
+            margin-bottom: 16px
+        }
+
+        .sk {
+            border-radius: var(--r);
+            background: linear-gradient(100deg,#151515 30%,#222 50%,#151515 70%);
+            background-size: 200% 100%;
+            animation: sh 1.3s infinite;
+            min-height: 300px
+        }
+
+        @keyframes sh {
+            to {
+                background-position: -200% 0
+            }
+        }
+
+        .loader {
+            display: grid;
+            place-items: center;
+            min-height: 60vh
+        }
+
+        .spin {
+            width: 46px;
+            height: 46px;
+            border: 4px solid var(--line);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: rot .8s linear infinite
+        }
+
+        @keyframes rot {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+        /* hotel page */
+        .hotel-top {
+            padding-top: 26px;
+            padding-bottom: 60px
+        }
+
+        .back {
+            display: inline-block;
+            color: var(--muted);
+            margin-bottom: 14px
+        }
+
+            .back:hover {
+                color: var(--gold2)
+            }
+
+        .gal {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            grid-template-rows: 200px 200px;
+            gap: 10px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 28px
+        }
+
+            .gal .g {
+                overflow: hidden;
+                cursor: zoom-in;
+                background: #1b1b1b
+            }
+
+            .gal .g0 {
+                grid-row: span 2
+            }
+
+            .gal img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: .5s
+            }
+
+            .gal .g:hover img {
+                transform: scale(1.07)
+            }
+
+        .hotel-grid {
+            display: grid;
+            grid-template-columns: 1fr 360px;
+            gap: 32px;
+            align-items: start
+        }
+
+        .htitle {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 14px
+        }
+
+            .htitle h1 {
+                font-size: 2.2rem;
+                margin: 4px 0
+            }
+
+        .stars {
+            color: var(--gold);
+            letter-spacing: 2px
+        }
+
+        .lead {
+            color: #d6cfba;
+            margin-bottom: 26px;
+            font-size: 1.02rem
+        }
+
+        .hmain h3 {
+            margin: 30px 0 14px;
+            font-size: 1.4rem
+        }
+
+        .amgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(170px,1fr));
+            gap: 10px
+        }
+
+        .am {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            padding: 12px 14px;
+            border-radius: 12px
+        }
+
+            .am span:first-child {
+                font-size: 1.3rem
+            }
+
+        .policy {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+            gap: 12px
+        }
+
+            .policy div {
+                background: var(--card);
+                border: 1px solid var(--line);
+                border-radius: 12px;
+                padding: 14px
+            }
+
+            .policy b {
+                display: block;
+                color: var(--gold2)
+            }
+
+        .datebar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            background: var(--card);
+            border: 1px solid var(--gold3);
+            border-radius: var(--r);
+            padding: 16px;
+            margin-bottom: 18px
+        }
+
+            .datebar label {
+                display: grid;
+                gap: 5px;
+                font-size: .78rem;
+                color: var(--gold2);
+                text-transform: uppercase
+            }
+
+        html[lang=ar] .datebar label {
+            text-transform: none
+        }
+
+        .room {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            overflow: hidden;
+            margin-bottom: 16px;
+            transition: .25s
+        }
+
+            .room.on {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 1px var(--gold),0 12px 30px rgba(212,175,55,.12)
+            }
+
+        .room-img {
+            background: #1b1b1b
+        }
+
+            .room-img img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                min-height: 170px
+            }
+
+        .room-body {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .room-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: flex-start
+        }
+
+            .room-top h4 {
+                font-size: 1.15rem
+            }
+
+            .room-top small {
+                color: var(--muted);
+                font-weight: 400
+            }
+
+        .cap {
+            font-size: .82rem;
+            color: var(--gold2);
+            white-space: nowrap
+        }
+
+        .room-foot {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .price b {
+            font-size: 1.5rem;
+            color: var(--gold2)
+        }
+
+        .price small {
+            color: var(--muted)
+        }
+
+        .room-act {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+            .room-act select {
+                background: #0d0d0d;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                padding: 7px 10px
+            }
+
+        .side {
+            position: sticky;
+            top: 90px;
+            display: grid;
+            gap: 14px
+        }
+
+        .sumcard {
+            background: var(--card);
+            border: 1px solid var(--gold3);
+            border-radius: var(--r);
+            padding: 22px;
+            box-shadow: var(--shadow)
+        }
+
+            .sumcard h3 {
+                margin-bottom: 14px
+            }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--line);
+            font-size: .92rem
+        }
+
+            .row.tot {
+                border: none;
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: var(--gold2);
+                padding-top: 14px
+            }
+
+        .note {
+            font-size: .8rem;
+            color: var(--muted);
+            margin-top: 12px
+        }
+
+        .side-note {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 16px;
+            font-size: .88rem;
+            color: var(--muted)
+        }
+        /* steps */
+        .steps {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 18px;
+            border-radius: 30px;
+            border: 1px solid var(--line);
+            color: var(--muted)
+        }
+
+            .step i {
+                font-style: normal;
+                width: 26px;
+                height: 26px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                background: var(--card2);
+                font-size: .85rem
+            }
+
+            .step.done {
+                color: var(--ok);
+                border-color: #1f5a40
+            }
+
+                .step.done i {
+                    background: var(--ok);
+                    color: #06251a
+                }
+
+            .step.cur {
+                color: var(--gold2);
+                border-color: var(--gold)
+            }
+
+                .step.cur i {
+                    background: var(--gold);
+                    color: #1a1400
+                }
+
+        .cogrid {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 28px;
+            align-items: start;
+            padding-bottom: 70px
+        }
+
+        .box {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 26px
+        }
+
+            .box h3 {
+                margin-bottom: 18px
+            }
+
+        .timer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            background: rgba(240,180,41,.08);
+            border: 1px solid #6b5416;
+            color: var(--warn);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 20px
+        }
+
+            .timer b {
+                font-size: 1.4rem;
+                font-variant-numeric: tabular-nums
+            }
+
+        .ccard {
+            aspect-ratio: 1.65;
+            max-width: 380px;
+            margin: 0 auto 24px;
+            border-radius: 20px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(135deg,#2a2208,#0c0c0c 60%),#111;
+            border: 1px solid var(--gold3);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            direction: ltr
+        }
+
+            .ccard::after {
+                content: "";
+                position: absolute;
+                width: 260px;
+                height: 260px;
+                border-radius: 50%;
+                background: radial-gradient(circle,rgba(212,175,55,.3),transparent 70%);
+                top: -90px;
+                right: -70px
+            }
+
+        .chip-ic {
+            width: 46px;
+            height: 34px;
+            border-radius: 7px;
+            background: linear-gradient(135deg,var(--gold2),var(--gold3))
+        }
+
+        .cnum {
+            font-size: 1.3rem;
+            letter-spacing: .14em;
+            font-family: 'Courier New',monospace;
+            z-index: 1
+        }
+
+        .cfoot {
+            display: flex;
+            justify-content: space-between;
+            font-size: .8rem;
+            z-index: 1;
+            text-transform: uppercase
+        }
+
+            .cfoot small {
+                display: block;
+                color: var(--muted);
+                font-size: .62rem
+            }
+
+        .form {
+            display: grid;
+            gap: 16px
+        }
+
+            .form .grid2, .grid2 {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 14px
+            }
+
+        .field {
+            background: #0d0d0d;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            width: 100%;
+            outline: none;
+            color: var(--text)
+        }
+
+        textarea.field {
+            min-height: 90px;
+            resize: vertical
+        }
+
+        .err {
+            color: var(--bad);
+            font-size: .88rem;
+            min-height: 1.2em
+        }
+
+        .hint {
+            font-size: .8rem;
+            color: var(--muted);
+            background: rgba(212,175,55,.06);
+            border: 1px dashed var(--gold3);
+            border-radius: 10px;
+            padding: 10px 12px
+        }
+
+            .hint code {
+                color: var(--gold2)
+            }
+
+        .mini {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 14px
+        }
+
+            .mini img {
+                width: 110px;
+                height: 80px;
+                object-fit: cover;
+                border-radius: 10px
+            }
+
+        .okwrap {
+            text-align: center;
+            padding: 50px 20px 30px
+        }
+
+        .tick {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: grid;
+            place-items: center;
+            font-size: 3rem;
+            background: rgba(62,207,142,.12);
+            border: 2px solid var(--ok);
+            color: var(--ok);
+            animation: pop .6s cubic-bezier(.2,1.6,.4,1)
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(0)
+            }
+
+            to {
+                transform: scale(1)
+            }
+        }
+
+        .ref {
+            display: inline-block;
+            margin: 12px 0;
+            font-family: 'Courier New',monospace;
+            background: var(--card);
+            border: 1px dashed var(--gold);
+            padding: 10px 20px;
+            border-radius: 12px;
+            color: var(--gold2);
+            font-size: 1.1rem;
+            letter-spacing: .08em
+        }
+        /* badges / tabs */
+        .badge {
+            display: inline-block;
+            font-size: .74rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 20px;
+            border: 1px solid
+        }
+
+        .b-PendingPayment, .b-Pending {
+            color: var(--warn);
+            border-color: #6b5416;
+            background: rgba(240,180,41,.08)
+        }
+
+        .b-Confirmed, .b-Successful, .b-on {
+            color: var(--ok);
+            border-color: #1f5a40;
+            background: rgba(62,207,142,.08)
+        }
+
+        .b-Cancelled, .b-Failed, .b-off {
+            color: var(--bad);
+            border-color: #6b2a2a;
+            background: rgba(239,91,91,.08)
+        }
+
+        .b-Completed {
+            color: var(--gold2);
+            border-color: var(--gold3);
+            background: rgba(212,175,55,.08)
+        }
+
+        .b-Refunded {
+            color: #8ab4ff;
+            border-color: #2a3f6b;
+            background: rgba(138,180,255,.08)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 14px
+        }
+
+        .tab {
+            padding: 9px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            color: var(--muted);
+            font-weight: 500
+        }
+
+            .tab:hover {
+                color: var(--gold2)
+            }
+
+            .tab.on {
+                background: linear-gradient(135deg,var(--gold2),var(--gold));
+                color: #1a1400;
+                border-color: transparent;
+                font-weight: 700
+            }
+
+            .tab small {
+                opacity: .7
+            }
+
+        .pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 20px
+        }
+
+        .pill {
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid var(--line);
+            color: var(--muted)
+        }
+
+            .pill.on {
+                border-color: var(--gold);
+                color: var(--gold2);
+                background: rgba(212,175,55,.1)
+            }
+        /* booking card */
+        .bcard {
+            display: grid;
+            grid-template-columns: 230px 1fr auto;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            overflow: hidden;
+            margin-bottom: 18px
+        }
+
+            .bcard .bimg img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                min-height: 170px
+            }
+
+        .bmid {
+            padding: 18px;
+            display: grid;
+            gap: 6px;
+            align-content: start
+        }
+
+            .bmid h3 {
+                font-size: 1.2rem
+            }
+
+        .bside {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            text-align: end;
+            min-width: 190px
+        }
+
+            .bside .tot {
+                font-size: 1.5rem;
+                color: var(--gold2);
+                font-weight: 700
+            }
+
+            .bside .btns {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                justify-content: flex-end
+            }
+
+        .rlist {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px
+        }
+        /* dashboards */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+            gap: 16px;
+            margin-bottom: 28px
+        }
+
+        .stat {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            padding: 20px;
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+            .stat .si {
+                font-size: 1.7rem;
+                width: 54px;
+                height: 54px;
+                border-radius: 14px;
+                display: grid;
+                place-items: center;
+                background: rgba(212,175,55,.1);
+                border: 1px solid var(--gold3)
+            }
+
+            .stat b {
+                display: block;
+                font-size: 1.6rem;
+                font-family: 'Playfair Display',serif;
+                color: var(--gold2);
+                line-height: 1.1
+            }
+
+            .stat span {
+                color: var(--muted);
+                font-size: .85rem
+            }
+
+        .table-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: var(--r);
+            background: var(--card)
+        }
+
+        .tbl {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px
+        }
+
+            .tbl th {
+                text-align: start;
+                padding: 13px 16px;
+                font-size: .78rem;
+                text-transform: uppercase;
+                letter-spacing: .06em;
+                color: var(--gold2);
+                background: #101010;
+                border-bottom: 1px solid var(--line)
+            }
+
+        html[lang=ar] .tbl th {
+            letter-spacing: 0;
+            text-transform: none
+        }
+
+        .tbl td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--line);
+            vertical-align: middle;
+            font-size: .92rem
+        }
+
+        .tbl tr:last-child td {
+            border-bottom: none
+        }
+
+        .tbl tr:hover td {
+            background: rgba(212,175,55,.03)
+        }
+
+        .tbl .thumb {
+            width: 68px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px
+        }
+
+        .acts {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap
+        }
+
+        .chipsel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px
+        }
+
+            .chipsel button {
+                font-size: .78rem;
+                padding: 5px 11px;
+                border-radius: 20px;
+                border: 1px solid var(--line);
+                color: var(--muted)
+            }
+
+                .chipsel button.on {
+                    border-color: var(--gold);
+                    color: var(--gold2);
+                    background: rgba(212,175,55,.1)
+                }
+        /* auth */
+        .auth {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: calc(100vh - 70px)
+        }
+
+        .auth-img {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 50px;
+            background: linear-gradient(180deg,rgba(10,10,10,.2),rgba(10,10,10,.9)),var(--bgimg) center/cover
+        }
+
+            .auth-img h2 {
+                font-size: 2.4rem;
+                max-width: 420px
+            }
+
+            .auth-img p {
+                color: #d8d0b9;
+                margin-top: 10px;
+                max-width: 400px
+            }
+
+        .auth-card {
+            max-width: 460px;
+            margin: auto;
+            padding: 40px 24px;
+            width: 100%;
+            display: grid;
+            gap: 16px
+        }
+
+            .auth-card h2 {
+                font-size: 2rem
+            }
+
+        .demo {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            font-size: .8rem;
+            color: var(--muted)
+        }
+
+            .demo button {
+                border: 1px solid var(--line);
+                border-radius: 20px;
+                padding: 5px 12px;
+                color: var(--gold2)
+            }
+
+                .demo button:hover {
+                    border-color: var(--gold)
+                }
+
+        .swap {
+            text-align: center;
+            color: var(--muted)
+        }
+
+            .swap a {
+                color: var(--gold2);
+                font-weight: 600
+            }
+        /* modal / toast */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.75);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            overflow-y: auto
+        }
+
+        .modal {
+            background: var(--card);
+            border: 1px solid var(--gold3);
+            border-radius: 20px;
+            width: min(520px,100%);
+            box-shadow: var(--shadow);
+            animation: fadeUp .3s ease;
+            max-height: 92vh;
+            overflow: auto
+        }
+
+            .modal.wide {
+                width: min(760px,100%)
+            }
+
+            .modal.img {
+                width: min(1000px,100%);
+                background: #000
+            }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .modal-body {
+            padding: 24px
+        }
+
+        .x {
+            font-size: 1.2rem;
+            color: var(--muted);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%
+        }
+
+            .x:hover {
+                background: rgba(255,255,255,.08);
+                color: var(--text)
+            }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 8px
+        }
+
+        .confirm-msg {
+            margin-bottom: 20px;
+            font-size: 1.02rem
+        }
+
+        #toasts {
+            position: fixed;
+            bottom: 22px;
+            inset-inline-end: 22px;
+            z-index: 200;
+            display: grid;
+            gap: 10px
+        }
+
+        .toast {
+            background: var(--card2);
+            border: 1px solid var(--gold3);
+            border-inline-start: 4px solid var(--gold);
+            padding: 13px 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            max-width: 360px;
+            animation: fadeUp .3s ease
+        }
+
+            .toast.success {
+                border-inline-start-color: var(--ok)
+            }
+
+            .toast.error {
+                border-inline-start-color: var(--bad)
+            }
+
+            .toast.out {
+                opacity: 0;
+                transform: translateY(10px);
+                transition: .4s
+            }
+        /* footer */
+        footer {
+            margin-top: auto;
+            background: #070707;
+            border-top: 1px solid var(--gold3)
+        }
+
+        .fgrid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1.2fr;
+            gap: 40px;
+            padding: 50px 0 30px
+        }
+
+            .fgrid h4 {
+                color: var(--gold2);
+                margin-bottom: 14px
+            }
+
+            .fgrid p, .fgrid a {
+                color: var(--muted);
+                display: block;
+                margin-bottom: 8px
+            }
+
+                .fgrid a:hover {
+                    color: var(--gold2)
+                }
+
+        .fbar {
+            border-top: 1px solid var(--line);
+            padding: 18px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: .88rem
+        }
+
+            .fbar b {
+                color: var(--gold2)
+            }
+
+            .fbar a {
+                color: var(--gold2)
+            }
+        /* responsive */
+        @media(max-width:1000px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .filters {
+                position: static
+            }
+
+            .hotel-grid, .cogrid {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                position: static
+            }
+
+            .search {
+                grid-template-columns: 1fr 1fr
+            }
+
+                .search .btn {
+                    grid-column: span 2
+                }
+
+            .auth {
+                grid-template-columns: 1fr
+            }
+
+            .auth-img {
+                display: none
+            }
+
+            .fgrid {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:760px) {
+            .burger {
+                display: block
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                inset-inline: 0;
+                background: #0b0b0b;
+                flex-direction: column;
+                padding: 14px;
+                border-bottom: 1px solid var(--line);
+                margin: 0
+            }
+
+                .links.open {
+                    display: flex
+                }
+
+            .ubtn .nm {
+                display: none
+            }
+
+            .gal {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 200px 120px 120px
+            }
+
+                .gal .g0 {
+                    grid-column: span 2;
+                    grid-row: auto
+                }
+
+            .room {
+                grid-template-columns: 1fr
+            }
+
+            .room-img img {
+                min-height: 190px;
+                max-height: 220px
+            }
+
+            .bcard {
+                grid-template-columns: 1fr
+            }
+
+            .bside {
+                align-items: flex-start;
+                text-align: start
+            }
+
+                .bside .btns {
+                    justify-content: flex-start
+                }
+
+            .search {
+                grid-template-columns: 1fr
+            }
+
+                .search .btn {
+                    grid-column: auto
+                }
+
+            .grid2, .form .grid2 {
+                grid-template-columns: 1fr
+            }
+
+            .fgrid {
+                grid-template-columns: 1fr
+            }
+
+            .datebar {
+                grid-template-columns: 1fr
+            }
+
+            .hero {
+                min-height: auto
+            }
+        }
+
+        @media print {
+            .nav, footer, .btn, #toasts, .steps {
+                display: none !important
+            }
+
+            body {
+                background: #fff;
+                color: #000
+            }
+
+            .box {
+                border-color: #999
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="nav" id="nav"></header>
+    <main id="app"><div class="loader"><div class="spin"></div></div></main>
+    <footer id="footer"></footer>
+    <div id="toasts"></div>
+    <noscript><p style="padding:30px;text-align:center">Please enable JavaScript.</p></noscript>
+
+    <script>
+'use strict';
+/* =====================================================================
+           HotelHub frontend — single file SPA (HTML + CSS + JS)
+           Talks to the ASP.NET Minimal API on the same origin (/api/...)
+           ===================================================================== */
+const BASE = location.protocol.startsWith('http') ? '' : 'https://localhost:7122';
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------------------------------------------------------------- i18n */
+const I18N = {
+en: {
+'app.title': 'HotelHub — Luxury Stays in Jordan',
+'nav.home': 'Home', 'nav.hotels': 'Hotels', 'nav.bookings': 'My Bookings', 'nav.manager': 'Manager Panel', 'nav.admin': 'Admin Panel',
+'nav.login': 'Login', 'nav.register': 'Sign up', 'nav.profile': 'My Profile', 'nav.logout': 'Logout',
+'common.night': 'night', 'common.nights': 'nights', 'common.home': 'Back to home', 'common.yes': 'Yes', 'common.no': 'No',
+'common.cancel': 'Cancel', 'common.save': 'Save', 'common.from': 'from', 'common.view': 'View', 'common.edit': 'Edit', 'common.add': 'Add',
+'common.guests': 'guests', 'common.guest': 'guest', 'common.total': 'Total', 'common.status': 'Status', 'common.back': 'Back', 'common.reset': 'Reset',
+'common.rooms': 'rooms', 'common.room': 'room', 'common.search': 'Search', 'common.saving': 'Saving...',
+'home.eyebrow': 'Welcome to Jordan', 'home.title': 'Find your perfect <em>luxury stay</em>',
+'home.sub': 'Book handpicked hotels from Amman to the Dead Sea, Aqaba and Petra — secure payment and instant confirmation.',
+'home.featured': 'Featured Hotels', 'home.featuredSub': 'Our top rated stays, loved by travelers',
+'home.dest': 'Popular Destinations', 'home.destSub': 'Explore the most wonderful places in Jordan',
+'home.why': 'Why HotelHub', 'home.whySub': 'Everything you need for a perfect trip',
+'home.f1t': 'Secure Payment', 'home.f1d': 'Your payment is protected, and we never store your card details.',
+'home.f2t': 'Best Prices', 'home.f2d': 'Honest nightly rates with no hidden fees.',
+'home.f3t': 'Instant Confirmation', 'home.f3d': 'Pay and get your booking confirmed in seconds.',
+'home.f4t': 'Free Cancellation', 'home.f4d': 'Cancel any time before your check-in date.',
+'home.stat1': 'Hotels', 'home.stat2': 'Destinations', 'home.stat3': 'Minutes to pay', 'home.stat4': 'Support',
+'home.ctaTitle': 'Ready for your next getaway?', 'home.ctaSub': 'Create a free account and book your dream hotel in minutes.',
+'home.browse': 'Browse all hotels', 'home.hotelsIn': '{n} hotels',
+'s.where': 'Where to?', 's.anyCity': 'Any destination', 's.checkin': 'Check-in', 's.checkout': 'Check-out', 's.guests': 'Guests', 's.search': 'Search',
+'hotels.title': 'Find your hotel', 'hotels.sub': 'Filter and compare the best stays', 'hotels.found': '{n} hotels found',
+'hotels.search': 'Search', 'hotels.searchPh': 'Hotel, city...', 'hotels.city': 'City', 'hotels.stars': 'Minimum stars', 'hotels.any': 'Any',
+'hotels.maxPrice': 'Max price / night ($)', 'hotels.sort': 'Sort by', 'hotels.rec': 'Recommended', 'hotels.low': 'Price: low to high',
+'hotels.high': 'Price: high to low', 'hotels.starsSort': 'Star rating', 'hotels.none': 'No hotels match your search', 'hotels.noneSub': 'Try changing the filters.',
+'hotel.noRooms': 'No rooms yet', 'hotel.amenities': 'Amenities & services', 'hotel.rooms': 'Choose your rooms', 'hotel.policies': 'Hotel information',
+'hotel.checkinTime': 'Check-in', 'hotel.checkinVal': 'From 2:00 PM', 'hotel.checkoutTime': 'Check-out', 'hotel.checkoutVal': 'Until 12:00 PM',
+'hotel.cancel': 'Cancellation', 'hotel.cancelVal': 'Free before check-in', 'hotel.pay': 'Payment', 'hotel.payVal': 'Secure online payment',
+'hotel.needHelp': 'Need help? Call the hotel', 'hotel.noAvail': 'No rooms are available for these dates',
+'hotel.noAvailSub': 'Try different dates.', 'hotel.notFound': 'Hotel not found',
+'room.upto': 'Up to {n} guests', 'room.select': 'Select room', 'room.remove': 'Remove', 'room.totalFor': 'Total for {n} nights', 'room.guests': 'Guests',
+'sum.title': 'Your booking', 'sum.empty': 'Select at least one room to continue.', 'sum.dates': 'Dates', 'sum.nights': 'Nights', 'sum.rooms': 'Rooms',
+'sum.reserve': 'Reserve & continue to payment', 'sum.note': 'Your rooms are held for 30 minutes while you complete the payment.',
+'book.loginFirst': 'Please log in to continue your booking.', 'book.onlyCustomers': 'Only customer accounts can make bookings.',
+'book.dateErr': 'Check-out must be after check-in.',
+'step.rooms': 'Choose rooms', 'step.pay': 'Payment', 'step.done': 'Confirmation',
+'pay.title': 'Secure payment', 'pay.holder': 'Card holder name', 'pay.number': 'Card number', 'pay.expiry': 'Expiry (MM/YY)', 'pay.cvv': 'CVV',
+'pay.btn': 'Pay {n} now', 'pay.timer': 'Time left to complete payment', 'pay.expired': 'Your payment window has expired. The booking was cancelled.',
+'pay.test': 'Test cards: <code>4242 4242 4242 4242</code> = success · <code>4000 0000 0000 0002</code> = declined (any future date, any CVV).',
+'pay.summary': 'Order summary', 'pay.cancel': 'Cancel this booking', 'pay.notPayable': 'This booking can not be paid.', 'pay.valid': 'Please check your card details.',
+'pay.secure': 'We never store your card number or CVV.', 'pay.name': 'FULL NAME', 'pay.valid2': 'VALID',
+'conf.title': 'Booking confirmed!', 'conf.sub': 'Thank you! Your payment was successful and your stay is confirmed.', 'conf.ref': 'Transaction reference',
+'conf.bookingNo': 'Booking number', 'conf.print': 'Print', 'conf.mine': 'My bookings', 'conf.pending': 'This booking is not confirmed yet.',
+'bk.title': 'My bookings', 'bk.sub': 'Manage your reservations', 'bk.all': 'All', 'bk.none': 'No bookings here yet', 'bk.noneSub': 'Find a hotel and book your first stay.',
+'bk.payNow': 'Pay now', 'bk.cancel': 'Cancel booking', 'bk.minLeft': '{n} min left to pay', 'bk.ref': 'Ref', 'bk.guestsN': '{n} guests', 'bk.viewHotel': 'View hotel',
+'bk.cancelled': 'Booking cancelled', 'confirm.title': 'Please confirm', 'confirm.cancelBooking': 'Are you sure you want to cancel this booking?',
+'confirm.complete': 'Mark this booking as completed?', 'confirm.toggleUser': 'Change the status of this account?', 'confirm.toggleHotel': 'Change the visibility of this hotel?',
+'auth.welcome': 'Welcome back', 'auth.welcomeSub': 'Sign in to manage your bookings.', 'auth.email': 'Email', 'auth.password': 'Password', 'auth.login': 'Sign in',
+'auth.noAcc': "Don't have an account?", 'auth.haveAcc': 'Already have an account?', 'auth.create': 'Create your account', 'auth.createSub': 'Join HotelHub and book in minutes.',
+'auth.name': 'Full name', 'auth.phone': 'Phone number', 'auth.confirm': 'Confirm password', 'auth.signup': 'Create account', 'auth.mismatch': 'Passwords do not match.',
+'auth.demo': 'Demo accounts:', 'auth.slogan': 'Your gateway to unforgettable stays', 'auth.sloganSub': 'Luxury hotels across Jordan, one tap away.', 'auth.passMin': 'At least 6 characters',
+'prof.title': 'My profile', 'prof.info': 'Personal information', 'prof.role': 'Account type', 'prof.pass': 'Change password', 'prof.cur': 'Current password',
+'prof.new': 'New password', 'prof.saved': 'Profile updated', 'prof.passChanged': 'Password changed',
+'mgr.title': 'Manager dashboard', 'mgr.sub': 'Manage your hotels, rooms and bookings', 'mgr.noHotels': 'No hotel is assigned to you yet',
+'mgr.noHotelsSub': 'Please contact the administrator to assign a hotel to your account.', 'mgr.rooms': 'Rooms', 'mgr.bookings': 'Bookings', 'mgr.info': 'Hotel info',
+'mgr.addRoom': 'Add room', 'mgr.editRoom': 'Edit room', 'mgr.hotels': 'Hotels', 'mgr.confirmed': 'Confirmed bookings', 'mgr.revenue': 'Revenue', 'mgr.noRooms': 'No rooms yet',
+'mgr.saved': 'Saved successfully',
+'adm.title': 'Admin control panel', 'adm.sub': 'Full control of users, hotels and bookings', 'adm.overview': 'Overview', 'adm.users': 'Users', 'adm.hotels': 'Hotels',
+'adm.bookings': 'Bookings', 'adm.addUser': 'Create user', 'adm.addHotel': 'Add hotel', 'adm.editHotel': 'Edit hotel', 'adm.recent': 'Latest bookings',
+'adm.noManagers': 'Create a user with the Hotel Manager role first.', 'adm.manageRooms': 'Rooms & bookings', 'adm.hide': 'Hide', 'adm.show': 'Show',
+'adm.disable': 'Disable', 'adm.enable': 'Enable', 'adm.you': 'You',
+'st.all': 'All', 'tbl.guest': 'Guest', 'tbl.hotel': 'Hotel', 'tbl.stay': 'Stay', 'tbl.rooms': 'Rooms', 'tbl.payment': 'Payment', 'tbl.noBookings': 'No bookings found',
+'tbl.name': 'Name', 'tbl.email': 'Email', 'tbl.phone': 'Phone', 'tbl.role': 'Role', 'tbl.city': 'City', 'tbl.manager': 'Manager', 'tbl.number': 'Room', 'tbl.type': 'Type',
+'tbl.capacity': 'Capacity', 'tbl.price': 'Price / night', 'tbl.visible': 'Visible', 'tbl.available': 'Available',
+'act.complete': 'Complete', 'act.cancel': 'Cancel',
+'f.hotelName': 'Hotel name', 'f.stars': 'Star rating', 'f.country': 'Country', 'f.city': 'City', 'f.address': 'Address', 'f.phone': 'Phone', 'f.image': 'Image URL (optional)',
+'f.amenities': 'Amenities (comma separated)', 'f.desc': 'Description', 'f.manager': 'Hotel manager', 'f.roomNumber': 'Room number', 'f.roomType': 'Room type',
+'f.capacity': 'Capacity (guests)', 'f.price': 'Price per night ($)', 'f.available': 'Available for booking', 'f.role': 'Role',
+'role.label': 'Role',
+'stat.users': 'Users', 'stat.hotels': 'Hotels', 'stat.rooms': 'Rooms', 'stat.bookings': 'Bookings', 'stat.revenue': 'Revenue',
+'toast.updated': 'Updated successfully', 'toast.created': 'Created successfully', 'toast.welcome': 'Welcome back!', 'toast.registered': 'Account created. Welcome!', 'toast.loggedout': 'Logged out',
+'err.network': 'Cannot reach the server. Make sure the API is running.', 'err.session': 'Your session expired. Please log in again.', 'err.forbidden': 'You do not have permission to do this.',
+'err.generic': 'Something went wrong. Please try again.', 'err.noaccess': 'You do not have access to this page.', 'err.404': 'Page not found',
+'foot.tag': 'Luxury hotel booking across Jordan. Search, book and pay securely.', 'foot.links': 'Quick links', 'foot.contact': 'Contact', 'foot.rights': 'All rights reserved.',
+'foot.by': 'Designed & developed by'
+},
+ar: {
+'app.title': 'هوتل هب — إقامات فاخرة في الأردن',
+'nav.home': 'الرئيسية', 'nav.hotels': 'الفنادق', 'nav.bookings': 'حجوزاتي', 'nav.manager': 'لوحة المدير', 'nav.admin': 'لوحة الأدمن',
+'nav.login': 'تسجيل الدخول', 'nav.register': 'إنشاء حساب', 'nav.profile': 'حسابي', 'nav.logout': 'تسجيل الخروج',
+'common.night': 'ليلة', 'common.nights': 'ليالي', 'common.home': 'العودة للرئيسية', 'common.yes': 'نعم', 'common.no': 'لا',
+'common.cancel': 'إلغاء', 'common.save': 'حفظ', 'common.from': 'ابتداءً من', 'common.view': 'عرض', 'common.edit': 'تعديل', 'common.add': 'إضافة',
+'common.guests': 'ضيوف', 'common.guest': 'ضيف', 'common.total': 'الإجمالي', 'common.status': 'الحالة', 'common.back': 'رجوع', 'common.reset': 'إعادة ضبط',
+'common.rooms': 'غرف', 'common.room': 'غرفة', 'common.search': 'بحث', 'common.saving': 'جاري الحفظ...',
+'home.eyebrow': 'أهلاً بك في الأردن', 'home.title': 'اعثر على <em>إقامتك الفاخرة</em> المثالية',
+'home.sub': 'احجز فنادق مختارة بعناية من عمّان إلى البحر الميت والعقبة والبتراء — دفع آمن وتأكيد فوري.',
+'home.featured': 'فنادق مميزة', 'home.featuredSub': 'أفضل إقامات مقيّمة يحبها المسافرون',
+'home.dest': 'وجهات شهيرة', 'home.destSub': 'استكشف أجمل الأماكن في الأردن',
+'home.why': 'لماذا هوتل هب', 'home.whySub': 'كل ما تحتاجه لرحلة مثالية',
+'home.f1t': 'دفع آمن', 'home.f1d': 'دفعتك محمية، ولا نقوم بتخزين بيانات بطاقتك أبداً.',
+'home.f2t': 'أفضل الأسعار', 'home.f2d': 'أسعار ليلية واضحة بدون رسوم مخفية.',
+'home.f3t': 'تأكيد فوري', 'home.f3d': 'ادفع واحصل على تأكيد حجزك خلال ثوانٍ.',
+'home.f4t': 'إلغاء مجاني', 'home.f4d': 'يمكنك الإلغاء في أي وقت قبل تاريخ الوصول.',
+'home.stat1': 'فندق', 'home.stat2': 'وجهات', 'home.stat3': 'دقيقة للدفع', 'home.stat4': 'دعم متواصل',
+'home.ctaTitle': 'جاهز لرحلتك القادمة؟', 'home.ctaSub': 'أنشئ حساباً مجانياً واحجز فندق أحلامك خلال دقائق.',
+'home.browse': 'تصفح كل الفنادق', 'home.hotelsIn': '{n} فنادق',
+'s.where': 'إلى أين؟', 's.anyCity': 'أي وجهة', 's.checkin': 'الوصول', 's.checkout': 'المغادرة', 's.guests': 'الضيوف', 's.search': 'بحث',
+'hotels.title': 'ابحث عن فندقك', 'hotels.sub': 'صفّي وقارن أفضل الإقامات', 'hotels.found': 'تم العثور على {n} فندق',
+'hotels.search': 'بحث', 'hotels.searchPh': 'فندق، مدينة...', 'hotels.city': 'المدينة', 'hotels.stars': 'أقل عدد نجوم', 'hotels.any': 'الكل',
+'hotels.maxPrice': 'أقصى سعر لليلة ($)', 'hotels.sort': 'ترتيب حسب', 'hotels.rec': 'موصى به', 'hotels.low': 'السعر: الأقل أولاً',
+'hotels.high': 'السعر: الأعلى أولاً', 'hotels.starsSort': 'عدد النجوم', 'hotels.none': 'لا توجد فنادق مطابقة لبحثك', 'hotels.noneSub': 'جرّب تغيير الفلاتر.',
+'hotel.noRooms': 'لا توجد غرف بعد', 'hotel.amenities': 'المرافق والخدمات', 'hotel.rooms': 'اختر غرفك', 'hotel.policies': 'معلومات الفندق',
+'hotel.checkinTime': 'تسجيل الوصول', 'hotel.checkinVal': 'من الساعة 2:00 م', 'hotel.checkoutTime': 'تسجيل المغادرة', 'hotel.checkoutVal': 'حتى الساعة 12:00 ظهراً',
+'hotel.cancel': 'الإلغاء', 'hotel.cancelVal': 'مجاني قبل تاريخ الوصول', 'hotel.pay': 'الدفع', 'hotel.payVal': 'دفع إلكتروني آمن',
+'hotel.needHelp': 'تحتاج مساعدة؟ اتصل بالفندق', 'hotel.noAvail': 'لا توجد غرف متاحة في هذه التواريخ',
+'hotel.noAvailSub': 'جرّب تواريخ مختلفة.', 'hotel.notFound': 'الفندق غير موجود',
+'room.upto': 'حتى {n} ضيوف', 'room.select': 'اختيار الغرفة', 'room.remove': 'إزالة', 'room.totalFor': 'الإجمالي لـ {n} ليالي', 'room.guests': 'الضيوف',
+'sum.title': 'حجزك', 'sum.empty': 'اختر غرفة واحدة على الأقل للمتابعة.', 'sum.dates': 'التواريخ', 'sum.nights': 'عدد الليالي', 'sum.rooms': 'الغرف',
+'sum.reserve': 'احجز وتابع إلى الدفع', 'sum.note': 'يتم حجز غرفك لمدة 30 دقيقة ريثما تُكمل الدفع.',
+'book.loginFirst': 'الرجاء تسجيل الدخول لإكمال الحجز.', 'book.onlyCustomers': 'حسابات العملاء فقط يمكنها إجراء الحجوزات.',
+'book.dateErr': 'يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول.',
+'step.rooms': 'اختيار الغرف', 'step.pay': 'الدفع', 'step.done': 'التأكيد',
+'pay.title': 'دفع آمن', 'pay.holder': 'اسم حامل البطاقة', 'pay.number': 'رقم البطاقة', 'pay.expiry': 'تاريخ الانتهاء (MM/YY)', 'pay.cvv': 'رمز CVV',
+'pay.btn': 'ادفع {n} الآن', 'pay.timer': 'الوقت المتبقي لإتمام الدفع', 'pay.expired': 'انتهت مهلة الدفع وتم إلغاء الحجز.',
+'pay.test': 'بطاقات تجريبية: <code>4242 4242 4242 4242</code> = نجاح · <code>4000 0000 0000 0002</code> = مرفوضة (أي تاريخ مستقبلي وأي CVV).',
+'pay.summary': 'ملخص الطلب', 'pay.cancel': 'إلغاء هذا الحجز', 'pay.notPayable': 'لا يمكن دفع هذا الحجز.', 'pay.valid': 'الرجاء التحقق من بيانات البطاقة.',
+'pay.secure': 'لا نقوم بتخزين رقم بطاقتك أو رمز CVV.', 'pay.name': 'الاسم الكامل', 'pay.valid2': 'صالحة',
+'conf.title': 'تم تأكيد حجزك!', 'conf.sub': 'شكراً لك! تمت عملية الدفع بنجاح وتم تأكيد إقامتك.', 'conf.ref': 'مرجع العملية',
+'conf.bookingNo': 'رقم الحجز', 'conf.print': 'طباعة', 'conf.mine': 'حجوزاتي', 'conf.pending': 'هذا الحجز لم يتم تأكيده بعد.',
+'bk.title': 'حجوزاتي', 'bk.sub': 'إدارة حجوزاتك', 'bk.all': 'الكل', 'bk.none': 'لا توجد حجوزات هنا بعد', 'bk.noneSub': 'ابحث عن فندق واحجز إقامتك الأولى.',
+'bk.payNow': 'ادفع الآن', 'bk.cancel': 'إلغاء الحجز', 'bk.minLeft': 'متبقي {n} دقيقة للدفع', 'bk.ref': 'المرجع', 'bk.guestsN': '{n} ضيوف', 'bk.viewHotel': 'عرض الفندق',
+'bk.cancelled': 'تم إلغاء الحجز', 'confirm.title': 'يرجى التأكيد', 'confirm.cancelBooking': 'هل أنت متأكد من إلغاء هذا الحجز؟',
+'confirm.complete': 'تحديد هذا الحجز كمكتمل؟', 'confirm.toggleUser': 'تغيير حالة هذا الحساب؟', 'confirm.toggleHotel': 'تغيير ظهور هذا الفندق؟',
+'auth.welcome': 'أهلاً بعودتك', 'auth.welcomeSub': 'سجّل الدخول لإدارة حجوزاتك.', 'auth.email': 'البريد الإلكتروني', 'auth.password': 'كلمة المرور', 'auth.login': 'تسجيل الدخول',
+'auth.noAcc': 'ليس لديك حساب؟', 'auth.haveAcc': 'لديك حساب بالفعل؟', 'auth.create': 'أنشئ حسابك', 'auth.createSub': 'انضم إلى هوتل هب واحجز خلال دقائق.',
+'auth.name': 'الاسم الكامل', 'auth.phone': 'رقم الهاتف', 'auth.confirm': 'تأكيد كلمة المرور', 'auth.signup': 'إنشاء حساب', 'auth.mismatch': 'كلمتا المرور غير متطابقتين.',
+'auth.demo': 'حسابات تجريبية:', 'auth.slogan': 'بوابتك لإقامات لا تُنسى', 'auth.sloganSub': 'فنادق فاخرة في أنحاء الأردن، بضغطة واحدة.', 'auth.passMin': '6 أحرف على الأقل',
+'prof.title': 'حسابي', 'prof.info': 'المعلومات الشخصية', 'prof.role': 'نوع الحساب', 'prof.pass': 'تغيير كلمة المرور', 'prof.cur': 'كلمة المرور الحالية',
+'prof.new': 'كلمة المرور الجديدة', 'prof.saved': 'تم تحديث الحساب', 'prof.passChanged': 'تم تغيير كلمة المرور',
+'mgr.title': 'لوحة المدير', 'mgr.sub': 'أدر فنادقك وغرفك وحجوزاتك', 'mgr.noHotels': 'لا يوجد فندق معيّن لك بعد',
+'mgr.noHotelsSub': 'الرجاء التواصل مع الأدمن لتعيين فندق على حسابك.', 'mgr.rooms': 'الغرف', 'mgr.bookings': 'الحجوزات', 'mgr.info': 'معلومات الفندق',
+'mgr.addRoom': 'إضافة غرفة', 'mgr.editRoom': 'تعديل الغرفة', 'mgr.hotels': 'الفنادق', 'mgr.confirmed': 'الحجوزات المؤكدة', 'mgr.revenue': 'الإيرادات', 'mgr.noRooms': 'لا توجد غرف بعد',
+'mgr.saved': 'تم الحفظ بنجاح',
+'adm.title': 'لوحة تحكم الأدمن', 'adm.sub': 'تحكم كامل بالمستخدمين والفنادق والحجوزات', 'adm.overview': 'نظرة عامة', 'adm.users': 'المستخدمون', 'adm.hotels': 'الفنادق',
+'adm.bookings': 'الحجوزات', 'adm.addUser': 'إنشاء مستخدم', 'adm.addHotel': 'إضافة فندق', 'adm.editHotel': 'تعديل الفندق', 'adm.recent': 'آخر الحجوزات',
+'adm.noManagers': 'أنشئ مستخدماً بدور مدير فندق أولاً.', 'adm.manageRooms': 'الغرف والحجوزات', 'adm.hide': 'إخفاء', 'adm.show': 'إظهار',
+'adm.disable': 'تعطيل', 'adm.enable': 'تفعيل', 'adm.you': 'أنت',
+'st.all': 'الكل', 'tbl.guest': 'الضيف', 'tbl.hotel': 'الفندق', 'tbl.stay': 'الإقامة', 'tbl.rooms': 'الغرف', 'tbl.payment': 'الدفع', 'tbl.noBookings': 'لا توجد حجوزات',
+'tbl.name': 'الاسم', 'tbl.email': 'البريد', 'tbl.phone': 'الهاتف', 'tbl.role': 'الدور', 'tbl.city': 'المدينة', 'tbl.manager': 'المدير', 'tbl.number': 'الغرفة', 'tbl.type': 'النوع',
+'tbl.capacity': 'السعة', 'tbl.price': 'السعر / ليلة', 'tbl.visible': 'الظهور', 'tbl.available': 'متاحة',
+'act.complete': 'إكمال', 'act.cancel': 'إلغاء',
+'f.hotelName': 'اسم الفندق', 'f.stars': 'عدد النجوم', 'f.country': 'الدولة', 'f.city': 'المدينة', 'f.address': 'العنوان', 'f.phone': 'الهاتف', 'f.image': 'رابط الصورة (اختياري)',
+'f.amenities': 'المرافق (مفصولة بفاصلة)', 'f.desc': 'الوصف', 'f.manager': 'مدير الفندق', 'f.roomNumber': 'رقم الغرفة', 'f.roomType': 'نوع الغرفة',
+'f.capacity': 'السعة (ضيوف)', 'f.price': 'السعر لليلة ($)', 'f.available': 'متاحة للحجز', 'f.role': 'الدور',
+'role.label': 'الدور',
+'stat.users': 'المستخدمون', 'stat.hotels': 'الفنادق', 'stat.rooms': 'الغرف', 'stat.bookings': 'الحجوزات', 'stat.revenue': 'الإيرادات',
+'toast.updated': 'تم التحديث بنجاح', 'toast.created': 'تم الإنشاء بنجاح', 'toast.welcome': 'أهلاً بعودتك!', 'toast.registered': 'تم إنشاء الحساب. أهلاً بك!', 'toast.loggedout': 'تم تسجيل الخروج',
+'err.network': 'تعذر الوصول إلى الخادم. تأكد أن الـ API يعمل.', 'err.session': 'انتهت جلستك. الرجاء تسجيل الدخول مجدداً.', 'err.forbidden': 'ليس لديك صلاحية للقيام بذلك.',
+'err.generic': 'حدث خطأ ما. حاول مرة أخرى.', 'err.noaccess': 'ليس لديك صلاحية الوصول إلى هذه الصفحة.', 'err.404': 'الصفحة غير موجودة',
+'foot.tag': 'حجز فنادق فاخرة في أنحاء الأردن. ابحث واحجز وادفع بأمان.', 'foot.links': 'روابط سريعة', 'foot.contact': 'تواصل', 'foot.rights': 'جميع الحقوق محفوظة.',
+'foot.by': 'تصميم وتطوير'
+}};
+/* values that come from the database (cities, room types, amenities, statuses...) */
+Object.assign(I18N.ar, {
+'city.Amman': 'عمّان', 'city.Dead Sea': 'البحر الميت', 'city.Aqaba': 'العقبة', 'city.Petra': 'البتراء', 'city.Jerash': 'جرش', 'city.Madaba': 'مادبا', 'city.Irbid': 'إربد', 'city.Wadi Rum': 'وادي رم',
+'country.Jordan': 'الأردن',
+'rt.Single': 'فردية', 'rt.Double': 'مزدوجة', 'rt.Twin': 'توين', 'rt.Triple': 'ثلاثية', 'rt.Deluxe': 'ديلوكس', 'rt.Suite': 'جناح', 'rt.Family': 'عائلية',
+'am.Pool': 'مسبح', 'am.Spa': 'سبا', 'am.Gym': 'نادي رياضي', 'am.Restaurant': 'مطعم', 'am.WiFi': 'واي فاي', 'am.Parking': 'موقف سيارات', 'am.Airport Shuttle': 'نقل للمطار',
+'am.Private Beach': 'شاطئ خاص', 'am.Kids Club': 'نادي أطفال', 'am.Beach': 'شاطئ', 'am.Diving Center': 'مركز غوص', 'am.Rooftop Terrace': 'شرفة على السطح', 'am.Breakfast': 'إفطار', 'am.Rooftop Cafe': 'مقهى على السطح',
+'st.PendingPayment': 'بانتظار الدفع', 'st.Confirmed': 'مؤكد', 'st.Cancelled': 'ملغي', 'st.Completed': 'مكتمل',
+'pst.Pending': 'معلّق', 'pst.Successful': 'ناجح', 'pst.Failed': 'فشل', 'pst.Refunded': 'مُسترد',
+'role.Admin': 'أدمن', 'role.HotelManager': 'مدير فندق', 'role.Customer': 'عميل', 'on': 'ظاهر', 'off': 'مخفي'
+});
+const I18N_EN_ST = { PendingPayment: 'Pending payment', Confirmed: 'Confirmed', Cancelled: 'Cancelled', Completed: 'Completed' };
+const I18N_EN_ROLE = { Admin: 'Admin', HotelManager: 'Hotel Manager', Customer: 'Customer' };
+
+let lang = localStorage.getItem('hh_lang') === 'ar' ? 'ar' : 'en';
+const t = (k, v) => {
+          let s = I18N[lang][k] ?? I18N.en[k] ?? k;
+          if (v) for (const x in v) s = s.replaceAll('{' + x + '}', v[x]);
+          return s;
+};
+const tr = (g, val) => (lang === 'ar' && I18N.ar[g + '.' + val]) ? I18N.ar[g + '.' + val] : val;
+const stName = s => lang === 'ar' ? I18N.ar['st.' + s] || s : I18N_EN_ST[s] || s;
+const pstName = s => lang === 'ar' ? I18N.ar['pst.' + s] || s : s;
+const roleName = r => lang === 'ar' ? I18N.ar['role.' + r] || r : I18N_EN_ROLE[r] || r;
+function applyLang() {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+          document.title = t('app.title');
+}
+
+/* ------------------------------------------------------------- helpers */
+const money = n => '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const stars = n => '★'.repeat(n || 0) + '☆'.repeat(5 - (n || 0));
+const dstr = d => String(d).slice(0, 10);
+const loc = () => lang === 'ar' ? 'ar-JO-u-nu-latn' : 'en-GB';
+const fmtDate = d => new Date(dstr(d) + 'T00:00:00').toLocaleDateString(loc(), { day: 'numeric', month: 'short', year: 'numeric' });
+const iso = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const todayStr = () => iso(new Date());
+const addDays = (s, n) => { const d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+const nightsBetween = (a, b) => Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000);
+const csv = s => (s || '').split(',').map(x => x.trim()).filter(Boolean);
+const emptyBox = (ico, title, sub = '') => `<div class="empty"><div class="empty-ico">${ico}</div><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>`;
+const go = p => { location.hash = '#' + p; };
+const debounce = (fn, ms = 350) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; };
+
+/* images (ready-made photos, with a built-in fallback so nothing is ever broken) */
+const U = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
+const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a2208"/><stop offset="1" stop-color="#0c0c0c"/></linearGradient></defs><rect width="800" height="560" fill="url(#g)"/><text x="400" y="300" font-size="120" text-anchor="middle" fill="#d4af37" opacity=".7">🏨</text></svg>`);
+const img = (src, alt = '') => `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK">`;
+const HOTEL_PICS = { 'amman-royal': '1566073771259-6a8506099945', 'dead-sea': '1520250497591-112f2f40a3f4', 'aqaba': '1571896349842-33c89424de2d', 'petra': '1564501049412-61c2a3083791', 'boutique': '1551882547-ff40c63fe5fa' };
+const POOL = ['1542314831-068cd1dbfeeb', '1582719508461-905c673771fd', '1445019980597-93fa8acb246c', '1568495248636-6432b97bd949', '1455587734955-081b22074882', '1544161515-4ab6ce6db874', '1560347876-aeef00ee58a1', '1496417263034-38ec4f0b665a'];
+const ROOM_PICS = { single: '1631049307264-da0ec9d70304', double: '1578683010236-d716f9a3f461', twin: '1611892440504-42a792e24d32', triple: '1540518614846-7eded433c457', deluxe: '1590490360182-c33d57733427', suite: '1582719478250-c89cae4dc85b', family: '1618773928121-c32242e63f39' };
+function hotelImg(h, w = 1200) {
+          const u = h.imageUrl || '';
+          if (/^https?:/i.test(u)) return u;
+          for (const k in HOTEL_PICS) if (u.includes(k)) return U(HOTEL_PICS[k], w);
+          return U(POOL[(h.hotelId || 0) % POOL.length], w);
+}
+function roomImg(r, w = 900) {
+          const u = r.imageUrl || r.roomImageUrl || '';
+          if (/^https?:/i.test(u)) return u;
+          return U(ROOM_PICS[(r.roomType || '').toLowerCase()] || '1595576508898-0ad5c879a061', w);
+}
+function galleryFor(h) {
+          const main = hotelImg(h, 1400), n = h.hotelId || 0;
+          const extra = [0, 1, 2, 3].map(i => U(POOL[(n + i * 2 + 1) % POOL.length], 900));
+          return [main, ...extra];
+}
+const AM_ICON = { 'Pool': '🏊', 'Spa': '💆', 'Gym': '🏋️', 'Restaurant': '🍽️', 'WiFi': '📶', 'Parking': '🅿️', 'Airport Shuttle': '🚐', 'Private Beach': '🏖️', 'Kids Club': '🧸', 'Beach': '🏖️', 'Diving Center': '🤿', 'Rooftop Terrace': '🌇', 'Breakfast': '🥐', 'Rooftop Cafe': '☕' };
+const amIcon = a => AM_ICON[a] || '✨';
+const AMENITIES = Object.keys(AM_ICON);
+const ROOM_TYPES = ['Single', 'Double', 'Twin', 'Triple', 'Deluxe', 'Suite', 'Family'];
+
+/* ------------------------------------------------------------- state & api */
+let auth = null;
+try { auth = JSON.parse(localStorage.getItem('hh_auth')); } catch { }
+const setAuth = a => { auth = a; a ? localStorage.setItem('hh_auth', JSON.stringify(a)) : localStorage.removeItem('hh_auth'); };
+const role = () => auth?.role;
+
+class ApiError extends Error { constructor(m, s) { super(m); this.status = s; } }
+async function api(path, opt = {}) {
+          const headers = {};
+          if (opt.body !== undefined) headers['Content-Type'] = 'application/json';
+          if (auth?.token) headers.Authorization = 'Bearer ' + auth.token;
+          let res;
+          try {
+            res = await fetch(BASE + '/api' + path, { method: opt.method || 'GET', headers, body: opt.body !== undefined ? JSON.stringify(opt.body) : undefined });
+          } catch { throw new ApiError(t('err.network'), 0); }
+          let data = null;
+          const txt = await res.text();
+          if (txt) { try { data = JSON.parse(txt); } catch { } }
+          if (!res.ok) {
+            if (res.status === 401 && auth) { setAuth(null); renderNav(); toast(t('err.session'), 'error'); go('/login'); }
+            throw new ApiError(data?.error || (res.status === 403 ? t('err.forbidden') : t('err.generic')), res.status);
+          }
+          return data;
+}
+
+/* ------------------------------------------------------------- ui helpers */
+function toast(msg, type = 'info') {
+          const el = document.createElement('div');
+          el.className = 'toast ' + type; el.textContent = msg;
+          $('#toasts').appendChild(el);
+          setTimeout(() => el.classList.add('out'), 3600);
+          setTimeout(() => el.remove(), 4100);
+}
+function openModal(title, body, opts = {}) {
+          const ov = document.createElement('div');
+          ov.className = 'overlay';
+          ov.innerHTML = `<div class="modal ${opts.cls || ''}" role="dialog"><div class="modal-head"><h3>${esc(title)}</h3><button class="x" type="button" aria-label="close">✕</button></div><div class="modal-body">${body}</div></div>`;
+          document.body.appendChild(ov); document.body.classList.add('noscroll');
+          const close = () => { ov.remove(); if (!$('.overlay')) document.body.classList.remove('noscroll'); };
+          ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+          $('.x', ov).onclick = close;
+          return { el: ov, close, $: s => $(s, ov) };
+}
+function confirmBox(msg) {
+          return new Promise(res => {
+            const m = openModal(t('confirm.title'), `<p class="confirm-msg">${esc(msg)}</p><div class="form-actions"><button class="btn btn-outline" id="cNo" type="button">${t('common.no')}</button><button class="btn btn-gold" id="cYes" type="button">${t('common.yes')}</button></div>`);
+            m.$('#cNo').onclick = () => { m.close(); res(false); };
+            m.$('#cYes').onclick = () => { m.close(); res(true); };
+            m.$('.x').onclick = () => { m.close(); res(false); };
+          });
+}
+const page = html => { app.innerHTML = `<div class="page">${html}</div>`; };
+const loading = () => { app.innerHTML = '<div class="loader"><div class="spin"></div></div>'; };
+const errorView = msg => { app.innerHTML = `<div class="container">${emptyBox('⚠️', msg)}<div style="text-align:center"><a class="btn btn-gold" href="#/">${t('common.home')}</a></div></div>`; };
+const statusBadge = s => `<span class="badge b-${esc(s)}">${esc(stName(s))}</span>`;
+const payBadge = s => `<span class="badge b-${esc(s)}">${esc(pstName(s))}</span>`;
+const skeletons = n => Array.from({ length: n }, () => '<div class="sk"></div>').join('');
+
+function bindDates(a, b, cb) {
+          a.addEventListener('change', () => {
+            if (!a.value) return;
+            b.min = addDays(a.value, 1);
+            if (!b.value || b.value <= a.value) b.value = addDays(a.value, 1);
+            cb && cb();
+          });
+          b.addEventListener('change', () => cb && cb());
+}
+function requireRole(roles) {
+          if (!auth) { go('/login?next=' + encodeURIComponent(location.hash.slice(1))); return false; }
+          if (roles && !roles.includes(auth.role)) { errorView(t('err.noaccess')); return false; }
+          return true;
+}
+
+/* ------------------------------------------------------------- nav & footer */
+function renderNav() {
+          const r = role(), path = parseHash().path;
+          const links = [['/', t('nav.home')], ['/hotels', t('nav.hotels')]];
+          if (r === 'Customer') links.push(['/my-bookings', t('nav.bookings')]);
+          if (r === 'HotelManager') links.push(['/manager', t('nav.manager')]);
+          if (r === 'Admin') links.push(['/admin', t('nav.admin')]);
+          const isAct = p => p === '/' ? path === '/' : path.startsWith(p);
+          const userArea = auth ? `
+            <div class="umenu"><button class="ubtn" id="ubtn" type="button"><span class="avatar">${esc((auth.fullName || '?')[0].toUpperCase())}</span><span class="nm">${esc(auth.fullName.split(' ')[0])}</span></button>
+              <div class="udrop" id="udrop"><div class="who"><b>${esc(auth.fullName)}</b><div class="muted s">${esc(auth.email)}</div><span class="rolebadge">${esc(roleName(auth.role))}</span></div>
+                <a href="#/profile">👤 ${t('nav.profile')}</a>
+                ${r === 'Customer' ? `<a href="#/my-bookings">🧳 ${t('nav.bookings')}</a>` : ''}
+                ${r === 'HotelManager' ? `<a href="#/manager">🏨 ${t('nav.manager')}</a>` : ''}
+                ${r === 'Admin' ? `<a href="#/admin">🛡️ ${t('nav.admin')}</a>` : ''}
+                <button id="logoutBtn" type="button">🚪 ${t('nav.logout')}</button></div></div>`
+            : `<a class="btn btn-outline btn-sm" href="#/login">${t('nav.login')}</a><a class="btn btn-gold btn-sm" href="#/register">${t('nav.register')}</a>`;
+          $('#nav').innerHTML = `<div class="container nav-in">
+            <a class="logo" href="#/"><span class="logo-mark">H</span><span>Hotel<b>Hub</b></span></a>
+            <nav class="links" id="navLinks">${links.map(([p, l]) => `<a href="#${p}" class="${isAct(p) ? 'act' : ''}">${l}</a>`).join('')}</nav>
+            <div class="nav-right"><button class="lang" id="langBtn" type="button">${lang === 'en' ? 'عربي' : 'EN'}</button>${userArea}<button class="burger" id="burger" type="button" aria-label="menu">☰</button></div></div>`;
+          $('#langBtn').onclick = () => { lang = lang === 'en' ? 'ar' : 'en'; localStorage.setItem('hh_lang', lang); applyLang(); router(); };
+          $('#burger').onclick = () => $('#navLinks').classList.toggle('open');
+          $('#ubtn')?.addEventListener('click', e => { e.stopPropagation(); $('#udrop').classList.toggle('open'); });
+          $('#logoutBtn')?.addEventListener('click', () => { setAuth(null); toast(t('toast.loggedout')); go('/'); renderNav(); });
+}
+document.addEventListener('click', () => $('#udrop')?.classList.remove('open'));
+function renderFooter() {
+          $('#footer').innerHTML = `<div class="container fgrid">
+            <div><a class="logo" href="#/"><span class="logo-mark">H</span><span>Hotel<b>Hub</b></span></a><p style="margin-top:12px">${t('foot.tag')}</p></div>
+            <div><h4>${t('foot.links')}</h4><a href="#/">${t('nav.home')}</a><a href="#/hotels">${t('nav.hotels')}</a><a href="#/login">${t('nav.login')}</a><a href="#/register">${t('nav.register')}</a></div>
+            <div><h4>${t('foot.contact')}</h4><p>✉️ <a href="mailto:zaidsekka03@gmail.com" style="display:inline">zaidsekka03@gmail.com</a></p><p>📞 <a href="tel:0799397186" dir="ltr" style="display:inline">0799397186</a></p><p>📍 ${tr('city', 'Amman')}, ${tr('country', 'Jordan')}</p></div></div>
+            <div class="fbar"><div class="container">© 2026 HotelHub — ${t('foot.rights')}<br>${t('foot.by')} <b>Zaid abbas hamzeh yaseen</b> · <a href="mailto:zaidsekka03@gmail.com">zaidsekka03@gmail.com</a> · <a href="tel:0799397186" dir="ltr">0799397186</a></div></div>`;
+}
+
+/* ------------------------------------------------------------- shared components */
+function hotelCard(h, qs = '') {
+          const am = csv(h.amenities).slice(0, 3);
+          return `<a class="hcard" href="#/hotel/${h.hotelId}${qs}">
+            <div class="himg">${img(hotelImg(h, 800), h.hotelName)}<span class="hstars">${stars(h.starRating)}</span></div>
+            <div class="hbody"><h3>${esc(h.hotelName)}</h3>
+              <p class="loc">📍 ${esc(tr('city', h.city))}, ${esc(tr('country', h.country))}</p>
+              <p class="hdesc">${esc(h.description || '')}</p>
+              <div class="chips">${am.map(a => `<span class="chip">${amIcon(a)} ${esc(tr('am', a))}</span>`).join('')}</div>
+              <div class="hfoot"><div class="from">${h.minPrice != null ? `<small>${t('common.from')}</small> <b>${money(h.minPrice)}</b><small>/${t('common.night')}</small>` : `<small>${t('hotel.noRooms')}</small>`}</div><span class="btn btn-gold btn-sm">${t('common.view')}</span></div>
+            </div></a>`;
+}
+const statCard = (ico, label, val) => `<div class="stat"><div class="si">${ico}</div><div><b>${val}</b><span>${esc(label)}</span></div></div>`;
+
+function bookingsTable(list) {
+          if (!list.length) return emptyBox('📭', t('tbl.noBookings'));
+          return `<div class="table-wrap"><table class="tbl"><thead><tr><th>#</th><th>${t('tbl.guest')}</th><th>${t('tbl.hotel')}</th><th>${t('tbl.stay')}</th><th>${t('tbl.rooms')}</th><th>${t('common.total')}</th><th>${t('common.status')}</th><th>${t('tbl.payment')}</th><th></th></tr></thead><tbody>
+          ${list.map(b => `<tr><td>${b.bookingId}</td>
+            <td><b>${esc(b.customerName)}</b><div class="muted s">${esc(b.customerEmail)}</div></td>
+            <td>${esc(b.hotelName)}</td>
+            <td>${fmtDate(b.checkInDate)} – ${fmtDate(b.checkOutDate)}<div class="muted s">${b.nights} ${t('common.nights')}</div></td>
+            <td>${b.rooms.map(r => `#${esc(r.roomNumber)} ${esc(tr('rt', r.roomType))}`).join('<br>')}</td>
+            <td><b>${money(b.totalAmount)}</b></td><td>${statusBadge(b.bookingStatus)}</td>
+            <td>${b.paymentStatus ? payBadge(b.paymentStatus) : '—'}</td>
+            <td><div class="acts">${b.bookingStatus === 'Confirmed' ? `<button class="btn btn-sm btn-outline" data-st="Completed" data-id="${b.bookingId}">${t('act.complete')}</button>` : ''}${['PendingPayment', 'Confirmed'].includes(b.bookingStatus) ? `<button class="btn btn-sm btn-danger" data-st="Cancelled" data-id="${b.bookingId}">${t('act.cancel')}</button>` : ''}</div></td></tr>`).join('')}
+          </tbody></table></div>`;
+}
+async function changeBookingStatus(base, btn) {
+          const cancel = btn.dataset.st === 'Cancelled';
+          if (!await confirmBox(cancel ? t('confirm.cancelBooking') : t('confirm.complete'))) return false;
+          try { await api(`${base}/bookings/${btn.dataset.id}/status`, { method: 'PUT', body: { status: btn.dataset.st } }); toast(t('toast.updated'), 'success'); return true; }
+          catch (e) { toast(e.message, 'error'); return false; }
+}
+
+/* hotel + room forms (used by manager and admin) */
+function hotelFormHtml(h = {}, managers = null) {
+          const sel = h.managerId;
+          return `<form id="hf" class="form">
+            <div class="grid2"><label>${t('f.hotelName')}<input class="field" name="hotelName" required value="${esc(h.hotelName || '')}"></label>
+            <label>${t('f.stars')}<select class="field" name="starRating">${[5, 4, 3, 2, 1].map(n => `<option value="${n}" ${(h.starRating || 4) === n ? 'selected' : ''}>${n} ★</option>`).join('')}</select></label></div>
+            <div class="grid2"><label>${t('f.country')}<input class="field" name="country" required value="${esc(h.country || 'Jordan')}"></label>
+            <label>${t('f.city')}<input class="field" name="city" required value="${esc(h.city || '')}"></label></div>
+            <div class="grid2"><label>${t('f.address')}<input class="field" name="address" required value="${esc(h.address || '')}"></label>
+            <label>${t('f.phone')}<input class="field" name="phone" dir="ltr" value="${esc(h.phone || '')}"></label></div>
+            ${managers ? `<label>${t('f.manager')}<select class="field" name="managerId" required>${managers.map(m => `<option value="${m.userId}" ${m.userId === sel ? 'selected' : ''}>${esc(m.fullName)} (${esc(m.email)})</option>`).join('')}</select></label>` : ''}
+            <label>${t('f.image')}<input class="field" name="imageUrl" dir="ltr" placeholder="https://..." value="${esc(/^https?:/i.test(h.imageUrl || '') ? h.imageUrl : '')}"></label>
+            <label>${t('f.amenities')}<input class="field" name="amenities" value="${esc(h.amenities || '')}"></label>
+            <div class="chipsel">${AMENITIES.map(a => `<button type="button" data-am="${esc(a)}">${amIcon(a)} ${esc(tr('am', a))}</button>`).join('')}</div>
+            <label>${t('f.desc')}<textarea class="field" name="description">${esc(h.description || '')}</textarea></label>
+            <div class="form-actions"><button class="btn btn-gold" type="submit">${t('common.save')}</button></div></form>`;
+}
+function bindHotelForm(form) {
+          const inp = form.elements.amenities;
+          const sync = () => { const arr = csv(inp.value); $$('[data-am]', form).forEach(b => b.classList.toggle('on', arr.includes(b.dataset.am))); };
+          $$('[data-am]', form).forEach(b => b.onclick = () => { let arr = csv(inp.value); const a = b.dataset.am; arr = arr.includes(a) ? arr.filter(x => x !== a) : [...arr, a]; inp.value = arr.join(','); sync(); });
+          inp.addEventListener('input', sync); sync();
+}
+function readHotelForm(f) {
+          const v = n => f.elements[n].value.trim();
+          return { managerId: f.elements.managerId ? +f.elements.managerId.value : null, hotelName: v('hotelName'), description: v('description') || null, country: v('country'), city: v('city'), address: v('address'), starRating: +v('starRating'), imageUrl: v('imageUrl') || null, phone: v('phone') || null, amenities: v('amenities') || null };
+}
+function roomFormHtml(r = {}) {
+          const types = ROOM_TYPES.includes(r.roomType) || !r.roomType ? ROOM_TYPES : [...ROOM_TYPES, r.roomType];
+          return `<form id="rf" class="form">
+            <div class="grid2"><label>${t('f.roomNumber')}<input class="field" name="roomNumber" required value="${esc(r.roomNumber || '')}"></label>
+            <label>${t('f.roomType')}<select class="field" name="roomType">${types.map(x => `<option value="${esc(x)}" ${(r.roomType || 'Double') === x ? 'selected' : ''}>${esc(tr('rt', x))}</option>`).join('')}</select></label></div>
+            <div class="grid2"><label>${t('f.capacity')}<input class="field" type="number" min="1" max="10" name="capacity" required value="${r.capacity || 2}"></label>
+            <label>${t('f.price')}<input class="field" type="number" min="1" step="0.01" name="pricePerNight" required value="${r.pricePerNight || ''}"></label></div>
+            <label>${t('f.image')}<input class="field" name="imageUrl" dir="ltr" placeholder="https://..." value="${esc(/^https?:/i.test(r.imageUrl || '') ? r.imageUrl : '')}"></label>
+            <label>${t('f.desc')}<textarea class="field" name="description">${esc(r.description || '')}</textarea></label>
+            <label style="display:flex;gap:10px;align-items:center;color:var(--text)"><input type="checkbox" name="isAvailable" ${r.isAvailable === false ? '' : 'checked'}> ${t('f.available')}</label>
+            <div class="form-actions"><button class="btn btn-gold" type="submit">${t('common.save')}</button></div></form>`;
+}
+function readRoomForm(f) {
+          const v = n => f.elements[n].value.trim();
+          return { roomNumber: v('roomNumber'), roomType: v('roomType'), capacity: +v('capacity'), pricePerNight: +v('pricePerNight'), description: v('description') || null, imageUrl: v('imageUrl') || null, isAvailable: f.elements.isAvailable.checked };
+}
+
+/* ======================================================================
+           ROUTER
+           ====================================================================== */
+let navId = 0, timer = null;
+const routes = [
+          [/^\/$/, homePage], [/^\/hotels$/, hotelsPage], [/^\/hotel\/(\d+)$/, hotelPage],
+          [/^\/checkout\/(\d+)$/, checkoutPage], [/^\/confirmation\/(\d+)$/, confirmPage], [/^\/my-bookings$/, myBookingsPage],
+          [/^\/login$/, loginPage], [/^\/register$/, registerPage], [/^\/profile$/, profilePage],
+          [/^\/manager$/, managerPage], [/^\/admin$/, adminPage]
+];
+function parseHash() {
+          const h = location.hash.slice(1) || '/';
+          const i = h.indexOf('?');
+          const path = i < 0 ? h : h.slice(0, i);
+          return { path, q: Object.fromEntries(new URLSearchParams(i < 0 ? '' : h.slice(i + 1))) };
+}
+async function router() {
+          navId++;
+          if (timer) { clearInterval(timer); timer = null; }
+          const { path, q } = parseHash();
+          renderNav(); renderFooter();
+          for (const [re, fn] of routes) {
+            const m = path.match(re);
+            if (m) {
+              try { await fn(m, q); } catch (e) { console.error(e); errorView(e.message || t('err.generic')); }
+              window.scrollTo(0, 0); return;
+            }
+          }
+          errorView(t('err.404'));
+}
+window.addEventListener('hashchange', router);
+
+/* ======================================================================
+           HOME
+           ====================================================================== */
+async function homePage() {
+          const my = navId; loading();
+          let hotels, cities;
+          try { [hotels, cities] = await Promise.all([api('/hotels'), api('/hotels/cities')]); } catch (e) { return errorView(e.message); }
+          if (my !== navId) return;
+          const today = todayStr();
+          const featured = [...hotels].sort((a, b) => b.starRating - a.starRating || (a.minPrice ?? 9e9) - (b.minPrice ?? 9e9)).slice(0, 3);
+          page(`
+          <section class="hero" style="--hero:url('${U('1566073771259-6a8506099945', 1920)}')"><div class="hero-in container">
+            <span class="eyebrow">${t('home.eyebrow')}</span>
+            <h1>${t('home.title')}</h1><p>${t('home.sub')}</p>
+            <form class="search" id="sf">
+              <label><span>${t('s.where')}</span><select id="sCity"><option value="">${t('s.anyCity')}</option>${cities.map(c => `<option value="${esc(c)}">${esc(tr('city', c))}</option>`).join('')}</select></label>
+              <label><span>${t('s.checkin')}</span><input type="date" id="sIn" min="${today}" value="${addDays(today, 1)}" required></label>
+              <label><span>${t('s.checkout')}</span><input type="date" id="sOut" min="${addDays(today, 2)}" value="${addDays(today, 3)}" required></label>
+              <label><span>${t('s.guests')}</span><select id="sG">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}" ${n === 2 ? 'selected' : ''}>${n}</option>`).join('')}</select></label>
+              <button class="btn btn-gold btn-lg" type="submit">🔍 ${t('s.search')}</button>
+            </form></div></section>
+          <div class="strip"><div class="container">
+            <div><b>${hotels.length}</b>${t('home.stat1')}</div><div><b>${cities.length}</b>${t('home.stat2')}</div><div><b>30</b>${t('home.stat3')}</div><div><b>24/7</b>${t('home.stat4')}</div></div></div>
+          <section class="container sec"><div class="sec-head"><h2>${t('home.featured')}</h2><p class="muted">${t('home.featuredSub')}</p></div>
+            <div class="grid3">${featured.map(h => hotelCard(h)).join('')}</div>
+            <div style="text-align:center;margin-top:34px"><a class="btn btn-outline" href="#/hotels">${t('home.browse')}</a></div></section>
+          <section class="container" style="padding-bottom:30px"><div class="sec-head"><h2>${t('home.dest')}</h2><p class="muted">${t('home.destSub')}</p></div>
+            <div class="dgrid">${cities.map(c => { const hs = hotels.filter(h => h.city === c); return `<a class="dest" href="#/hotels?city=${encodeURIComponent(c)}">${img(hotelImg(hs[0], 700), c)}<div><h3>${esc(tr('city', c))}</h3><span>${t('home.hotelsIn', { n: hs.length })}</span></div></a>`; }).join('')}</div></section>
+          <section class="container sec"><div class="sec-head"><h2>${t('home.why')}</h2><p class="muted">${t('home.whySub')}</p></div>
+            <div class="dgrid">${[['🔒', 'f1'], ['💎', 'f2'], ['⚡', 'f3'], ['↩️', 'f4']].map(([i, k]) => `<div class="feat"><div class="ico">${i}</div><h4>${t('home.' + k + 't')}</h4><p class="muted">${t('home.' + k + 'd')}</p></div>`).join('')}</div></section>
+          <section class="container"><div class="cta"><h2>${t('home.ctaTitle')}</h2><p>${t('home.ctaSub')}</p>
+            <a class="btn btn-gold btn-lg" href="${auth ? '#/hotels' : '#/register'}">${auth ? t('home.browse') : t('nav.register')}</a></div></section>`);
+          bindDates($('#sIn'), $('#sOut'));
+          $('#sf').onsubmit = e => {
+            e.preventDefault();
+            const p = new URLSearchParams();
+            if ($('#sCity').value) p.set('city', $('#sCity').value);
+            p.set('checkIn', $('#sIn').value); p.set('checkOut', $('#sOut').value); p.set('guests', $('#sG').value);
+            go('/hotels?' + p);
+          };
+}
+
+/* ======================================================================
+           HOTELS LIST
+           ====================================================================== */
+async function hotelsPage(_, q) {
+          const my = navId;
+          let cities = []; try { cities = await api('/hotels/cities'); } catch { }
+          if (my !== navId) return;
+          const f = { search: q.search || '', city: q.city || '', stars: q.stars || '', maxPrice: q.maxPrice || '', sort: q.sort || 'rec' };
+          const qs = q.checkIn && q.checkOut ? `?checkIn=${q.checkIn}&checkOut=${q.checkOut}&guests=${q.guests || 2}` : '';
+          page(`<div class="container"><div class="pagehead"><h1>${t('hotels.title')}</h1><p class="muted">${t('hotels.sub')}</p></div>
+            <div class="layout"><aside class="filters">
+              <label>${t('hotels.search')}<input class="field" id="fSearch" placeholder="${t('hotels.searchPh')}" value="${esc(f.search)}"></label>
+              <label>${t('hotels.city')}<select class="field" id="fCity"><option value="">${t('hotels.any')}</option>${cities.map(c => `<option value="${esc(c)}" ${c === f.city ? 'selected' : ''}>${esc(tr('city', c))}</option>`).join('')}</select></label>
+              <label>${t('hotels.stars')}<select class="field" id="fStars"><option value="">${t('hotels.any')}</option>${[3, 4, 5].map(n => `<option value="${n}" ${String(n) === f.stars ? 'selected' : ''}>${n}+ ★</option>`).join('')}</select></label>
+              <label>${t('hotels.maxPrice')}<input class="field" id="fPrice" type="number" min="0" step="10" placeholder="300" value="${esc(f.maxPrice)}"></label>
+              <label>${t('hotels.sort')}<select class="field" id="fSort">${[['rec', 'hotels.rec'], ['low', 'hotels.low'], ['high', 'hotels.high'], ['stars', 'hotels.starsSort']].map(([v, k]) => `<option value="${v}" ${v === f.sort ? 'selected' : ''}>${t(k)}</option>`).join('')}</select></label>
+              <button class="btn btn-outline" id="fReset" type="button">${t('common.reset')}</button></aside>
+            <section><div class="rescount" id="count"></div><div class="grid3" id="grid"></div></section></div></div>`);
+          const grid = $('#grid');
+          async function load() {
+            grid.innerHTML = skeletons(3);
+            try {
+              const p = new URLSearchParams();
+              if (f.search) p.set('search', f.search); if (f.city) p.set('city', f.city); if (f.stars) p.set('minStars', f.stars);
+              let list = await api('/hotels' + (p.toString() ? '?' + p : ''));
+              if (my !== navId) return;
+              if (f.maxPrice) list = list.filter(h => h.minPrice != null && h.minPrice <= +f.maxPrice);
+              if (f.sort === 'low') list.sort((a, b) => (a.minPrice ?? 9e9) - (b.minPrice ?? 9e9));
+              else if (f.sort === 'high') list.sort((a, b) => (b.minPrice ?? 0) - (a.minPrice ?? 0));
+              else if (f.sort === 'stars') list.sort((a, b) => b.starRating - a.starRating);
+              $('#count').textContent = t('hotels.found', { n: list.length });
+              grid.innerHTML = list.length ? list.map(h => hotelCard(h, qs)).join('') : `<div style="grid-column:1/-1">${emptyBox('🔎', t('hotels.none'), t('hotels.noneSub'))}</div>`;
+            } catch (e) { grid.innerHTML = `<div style="grid-column:1/-1">${emptyBox('⚠️', e.message)}</div>`; }
+          }
+          const lazy = debounce(load);
+          $('#fSearch').oninput = e => { f.search = e.target.value.trim(); lazy(); };
+          $('#fCity').onchange = e => { f.city = e.target.value; load(); };
+          $('#fStars').onchange = e => { f.stars = e.target.value; load(); };
+          $('#fPrice').oninput = e => { f.maxPrice = e.target.value; lazy(); };
+          $('#fSort').onchange = e => { f.sort = e.target.value; load(); };
+          $('#fReset').onclick = () => { go('/hotels'); router(); };
+          load();
+}
+
+/* ======================================================================
+           HOTEL DETAILS + ROOM SELECTION
+           ====================================================================== */
+async function hotelPage(m, q) {
+          const my = navId, id = +m[1]; loading();
+          let hotel;
+          try { hotel = await api('/hotels/' + id); } catch (e) { return errorView(e.status === 404 ? t('hotel.notFound') : e.message); }
+          if (my !== navId) return;
+          const today = todayStr();
+          let checkIn = q.checkIn && q.checkIn >= today ? q.checkIn : addDays(today, 1);
+          let checkOut = q.checkOut && q.checkOut > checkIn ? q.checkOut : addDays(checkIn, 2);
+          const wantGuests = Math.max(1, +q.guests || 2);
+          const sel = new Map(); let rooms = [];
+          const gallery = galleryFor(hotel), am = csv(hotel.amenities);
+          page(`<div class="container hotel-top">
+            <a class="back" href="#/hotels">${lang === 'ar' ? '→' : '←'} ${t('common.back')}</a>
+            <div class="gal">${gallery.map((g, i) => `<div class="g g${i}" data-g="${i}">${img(g, hotel.hotelName)}</div>`).join('')}</div>
+            <div class="hotel-grid"><div class="hmain">
+              <div class="htitle"><div><span class="stars">${stars(hotel.starRating)}</span><h1>${esc(hotel.hotelName)}</h1>
+                <p class="loc">📍 ${esc(hotel.address)}, ${esc(tr('city', hotel.city))}, ${esc(tr('country', hotel.country))}</p></div>
+                ${hotel.phone ? `<div class="chip" style="align-self:flex-start;font-size:.9rem;padding:8px 14px">📞 <a dir="ltr" href="tel:${esc(hotel.phone.replace(/\s/g, ''))}">${esc(hotel.phone)}</a></div>` : ''}</div>
+              <p class="lead">${esc(hotel.description || '')}</p>
+              <h3>${t('hotel.amenities')}</h3><div class="amgrid">${am.map(a => `<div class="am"><span>${amIcon(a)}</span><span>${esc(tr('am', a))}</span></div>`).join('')}</div>
+              <h3>${t('hotel.policies')}</h3><div class="policy">
+                <div><b>${t('hotel.checkinTime')}</b>${t('hotel.checkinVal')}</div><div><b>${t('hotel.checkoutTime')}</b>${t('hotel.checkoutVal')}</div>
+                <div><b>${t('hotel.cancel')}</b>${t('hotel.cancelVal')}</div><div><b>${t('hotel.pay')}</b>${t('hotel.payVal')}</div></div>
+              <h3 id="roomsH">${t('hotel.rooms')}</h3>
+              <div class="datebar"><label>${t('s.checkin')}<input class="field" type="date" id="dIn" min="${today}" value="${checkIn}"></label>
+                <label>${t('s.checkout')}<input class="field" type="date" id="dOut" min="${addDays(checkIn, 1)}" value="${checkOut}"></label></div>
+              <div id="rooms"></div></div>
+              <aside class="side"><div class="sumcard" id="sum"></div>${hotel.phone ? `<div class="side-note">📞 ${t('hotel.needHelp')}: <b dir="ltr">${esc(hotel.phone)}</b></div>` : ''}</aside></div></div>`);
+          $$('.g').forEach(g => g.onclick = () => openModal(hotel.hotelName, `<img src="${esc(gallery[+g.dataset.g])}" style="width:100%;border-radius:12px" onerror="this.onerror=null;this.src=FALLBACK">`, { cls: 'img' }));
+          const roomsBox = $('#rooms'), sum = $('#sum'), dIn = $('#dIn'), dOut = $('#dOut');
+
+          function renderRooms() {
+            const nights = nightsBetween(checkIn, checkOut);
+            roomsBox.innerHTML = rooms.length ? rooms.map(r => {
+              const on = sel.has(r.roomId);
+              return `<article class="room ${on ? 'on' : ''}"><div class="room-img">${img(roomImg(r), r.roomType)}</div>
+              <div class="room-body"><div class="room-top"><h4>${esc(tr('rt', r.roomType))} <small>#${esc(r.roomNumber)}</small></h4><span class="cap">👤 ${t('room.upto', { n: r.capacity })}</span></div>
+              <p class="muted s">${esc(r.description || '')}</p>
+              <div class="room-foot"><div class="price"><b>${money(r.pricePerNight)}</b><small>/${t('common.night')}</small><div class="muted s">${t('room.totalFor', { n: nights })}: <b>${money(r.pricePerNight * nights)}</b></div></div>
+              <div class="room-act">${on ? `<select data-guests="${r.roomId}" title="${t('room.guests')}">${Array.from({ length: r.capacity }, (_, i) => i + 1).map(n => `<option value="${n}" ${sel.get(r.roomId) === n ? 'selected' : ''}>${n} ${n === 1 ? t('common.guest') : t('common.guests')}</option>`).join('')}</select>` : ''}
+                <button class="btn ${on ? 'btn-outline' : 'btn-gold'} btn-sm" data-toggle="${r.roomId}" type="button">${on ? t('room.remove') : t('room.select')}</button></div></div></div></article>`;
+            }).join('') : emptyBox('🛏️', t('hotel.noAvail'), t('hotel.noAvailSub'));
+          }
+          function renderSummary() {
+            const nights = nightsBetween(checkIn, checkOut), chosen = rooms.filter(r => sel.has(r.roomId));
+            const per = chosen.reduce((a, r) => a + r.pricePerNight, 0);
+            sum.innerHTML = `<h3>${t('sum.title')}</h3>
+              <div class="row"><span>${t('sum.dates')}</span><span>${fmtDate(checkIn)} – ${fmtDate(checkOut)}</span></div>
+              <div class="row"><span>${t('sum.nights')}</span><b>${nights}</b></div>
+              ${chosen.length ? chosen.map(r => `<div class="row"><span>${esc(tr('rt', r.roomType))} #${esc(r.roomNumber)} <span class="muted s">× ${nights}</span></span><span>${money(r.pricePerNight * nights)}</span></div>`).join('') : `<p class="muted" style="padding:14px 0">${t('sum.empty')}</p>`}
+              <div class="row tot"><span>${t('common.total')}</span><span>${money(per * nights)}</span></div>
+              <button class="btn btn-gold btn-block" id="reserve" style="margin-top:14px" ${chosen.length ? '' : 'disabled'} type="button">${t('sum.reserve')}</button>
+              <p class="note">🔒 ${t('sum.note')}</p>`;
+            $('#reserve').onclick = reserve;
+          }
+          async function loadRooms() {
+            roomsBox.innerHTML = skeletons(2);
+            try { rooms = await api(`/hotels/${id}/rooms?checkIn=${checkIn}&checkOut=${checkOut}`); } catch (e) { rooms = []; toast(e.message, 'error'); }
+            if (my !== navId) return;
+            for (const k of [...sel.keys()]) if (!rooms.some(r => r.roomId === k)) sel.delete(k);
+            renderRooms(); renderSummary();
+          }
+          roomsBox.addEventListener('click', e => {
+            const b = e.target.closest('[data-toggle]'); if (!b) return;
+            const rid = +b.dataset.toggle, r = rooms.find(x => x.roomId === rid);
+            if (sel.has(rid)) sel.delete(rid); else sel.set(rid, Math.min(r.capacity, wantGuests));
+            renderRooms(); renderSummary();
+          });
+          roomsBox.addEventListener('change', e => {
+            const s = e.target.closest('[data-guests]'); if (!s) return;
+            sel.set(+s.dataset.guests, +s.value);
+          });
+          bindDates(dIn, dOut, () => {
+            if (dIn.value < todayStr()) { dIn.value = todayStr(); }
+            if (dOut.value <= dIn.value) dOut.value = addDays(dIn.value, 1);
+            checkIn = dIn.value; checkOut = dOut.value; loadRooms();
+          });
+          async function reserve() {
+            if (!auth) { toast(t('book.loginFirst')); return go('/login?next=' + encodeURIComponent(location.hash.slice(1))); }
+            if (role() !== 'Customer') return toast(t('book.onlyCustomers'), 'error');
+            const btn = $('#reserve'); btn.disabled = true;
+            try {
+              const b = await api('/bookings', { method: 'POST', body: { hotelId: id, checkInDate: checkIn, checkOutDate: checkOut, rooms: [...sel].map(([roomId, g]) => ({ roomId, numberOfGuests: g })) } });
+              go('/checkout/' + b.bookingId);
+            } catch (e) { toast(e.message, 'error'); btn.disabled = false; loadRooms(); }
+          }
+          loadRooms();
+}
+
+/* ======================================================================
+           CHECKOUT (payment) + CONFIRMATION
+           ====================================================================== */
+const stepper = cur => `<div class="steps">${['rooms', 'pay', 'done'].map((k, i) => `<div class="step ${i < cur ? 'done' : i === cur ? 'cur' : ''}"><i>${i < cur ? '✓' : i + 1}</i>${t('step.' + k)}</div>`).join('')}</div>`;
+const orderSummary = b => `<div class="box"><h3>${t('pay.summary')}</h3>
+          <div class="mini">${img(hotelImg({ imageUrl: b.hotelImageUrl, hotelId: b.hotelId }, 400), b.hotelName)}<div><b>${esc(b.hotelName)}</b><div class="muted s">📍 ${esc(tr('city', b.city))}</div><div class="muted s">${fmtDate(b.checkInDate)} – ${fmtDate(b.checkOutDate)}</div></div></div>
+          ${b.rooms.map(r => `<div class="row"><span>${esc(tr('rt', r.roomType))} #${esc(r.roomNumber)} <span class="muted s">· ${t('bk.guestsN', { n: r.numberOfGuests })}</span></span><span>${money(r.pricePerNight)} × ${b.nights}</span></div>`).join('')}
+          <div class="row"><span>${t('sum.nights')}</span><b>${b.nights}</b></div>
+          <div class="row tot"><span>${t('common.total')}</span><span>${money(b.totalAmount)}</span></div></div>`;
+
+async function checkoutPage(m) {
+          const my = navId; if (!requireRole(['Customer'])) return; loading();
+          let b; try { b = await api('/bookings/' + m[1]); } catch (e) { return errorView(e.message); }
+          if (my !== navId) return;
+          if (b.bookingStatus === 'Confirmed') return go('/confirmation/' + b.bookingId);
+          if (b.bookingStatus !== 'PendingPayment') {
+            return page(`<div class="container">${stepper(1)}<div class="box" style="max-width:560px;margin:0 auto 60px;text-align:center">${statusBadge(b.bookingStatus)}<h3 style="margin:14px 0">${t('pay.notPayable')}</h3><a class="btn btn-gold" href="#/my-bookings">${t('conf.mine')}</a></div></div>`);
+          }
+          const deadline = Date.now() + (b.payWindowMinutesLeft ?? 0) * 60000;
+          page(`<div class="container">${stepper(1)}<div class="cogrid"><div class="box"><h3>🔒 ${t('pay.title')}</h3>
+            <div class="timer"><span>⏳ ${t('pay.timer')}</span><b id="timer">--:--</b></div>
+            <div class="ccard"><div class="chip-ic"></div><div class="cnum" id="pvN">•••• •••• •••• ••••</div>
+              <div class="cfoot"><div><small>${t('pay.name')}</small><span id="pvH">—</span></div><div><small>${t('pay.valid2')}</small><span id="pvE">MM/YY</span></div></div></div>
+            <form class="form" id="pf" autocomplete="off">
+              <label>${t('pay.holder')}<input class="field" id="cH" required></label>
+              <label>${t('pay.number')}<input class="field" id="cN" inputmode="numeric" placeholder="4242 4242 4242 4242" dir="ltr" required></label>
+              <div class="grid2"><label>${t('pay.expiry')}<input class="field" id="cE" inputmode="numeric" placeholder="12/30" dir="ltr" required></label>
+                <label>${t('pay.cvv')}<input class="field" id="cC" inputmode="numeric" placeholder="123" maxlength="4" dir="ltr" required></label></div>
+              <div class="err" id="pErr"></div>
+              <button class="btn btn-gold btn-lg btn-block" id="payBtn" type="submit">🔒 ${t('pay.btn', { n: money(b.totalAmount) })}</button>
+              <div class="hint">${t('pay.test')}</div><p class="muted s">🛡️ ${t('pay.secure')}</p>
+              <button class="btn btn-danger btn-sm" id="cancelB" type="button">${t('pay.cancel')}</button></form></div>
+            <aside>${orderSummary(b)}</aside></div></div>`);
+          const cN = $('#cN'), cE = $('#cE'), cH = $('#cH'), cC = $('#cC'), err = $('#pErr'), btn = $('#payBtn');
+          const tick = () => {
+            const left = Math.max(0, Math.round((deadline - Date.now()) / 1000));
+            $('#timer').textContent = String(Math.floor(left / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0');
+            if (left <= 0) { clearInterval(timer); timer = null; btn.disabled = true; err.textContent = t('pay.expired'); }
+          };
+          tick(); timer = setInterval(tick, 1000);
+          cH.oninput = () => $('#pvH').textContent = cH.value.trim() || '—';
+          cN.oninput = () => {
+            const v = cN.value.replace(/\D/g, '').slice(0, 16);
+            cN.value = v.replace(/(.{4})/g, '$1 ').trim();
+            $('#pvN').textContent = v.padEnd(16, '•').replace(/(.{4})/g, '$1 ').trim();
+          };
+          cE.oninput = () => { let v = cE.value.replace(/\D/g, '').slice(0, 4); if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2); cE.value = v; $('#pvE').textContent = v || 'MM/YY'; };
+          cC.oninput = () => cC.value = cC.value.replace(/\D/g, '');
+          $('#pf').onsubmit = async e => {
+            e.preventDefault(); err.textContent = '';
+            if (cN.value.replace(/\s/g, '').length !== 16 || !/^\d{2}\/\d{2}$/.test(cE.value) || cC.value.length < 3 || !cH.value.trim()) { err.textContent = t('pay.valid'); return; }
+            btn.disabled = true;
+            try {
+              await api(`/bookings/${b.bookingId}/pay`, { method: 'POST', body: { cardHolder: cH.value.trim(), cardNumber: cN.value, expiry: cE.value, cvv: cC.value } });
+              go('/confirmation/' + b.bookingId);
+            } catch (ex) { err.textContent = ex.message; toast(ex.message, 'error'); btn.disabled = false; }
+          };
+          $('#cancelB').onclick = async () => {
+            if (!await confirmBox(t('confirm.cancelBooking'))) return;
+            try { await api(`/bookings/${b.bookingId}/cancel`, { method: 'POST' }); toast(t('bk.cancelled'), 'success'); go('/my-bookings'); } catch (ex) { toast(ex.message, 'error'); }
+          };
+}
+
+async function confirmPage(m) {
+          const my = navId; if (!requireRole(['Customer'])) return; loading();
+          let b; try { b = await api('/bookings/' + m[1]); } catch (e) { return errorView(e.message); }
+          if (my !== navId) return;
+          if (b.bookingStatus === 'PendingPayment') return go('/checkout/' + b.bookingId);
+          const ok = ['Confirmed', 'Completed'].includes(b.bookingStatus);
+          page(`<div class="container">${stepper(ok ? 3 : 2)}<div class="okwrap"><div class="tick">${ok ? '✓' : '✕'}</div>
+            <h1>${ok ? t('conf.title') : t('conf.pending')}</h1><p class="muted" style="margin:8px 0">${ok ? t('conf.sub') : ''}</p>
+            ${b.transactionReference ? `<div class="muted s">${t('conf.ref')}</div><div class="ref">${esc(b.transactionReference)}</div>` : ''}
+            <div class="muted s">${t('conf.bookingNo')}: <b class="gold">#${b.bookingId}</b> · ${statusBadge(b.bookingStatus)}</div></div>
+            <div style="max-width:640px;margin:0 auto 60px">${orderSummary(b)}
+            <div style="display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap"><button class="btn btn-outline" onclick="window.print()" type="button">🖨️ ${t('conf.print')}</button><a class="btn btn-gold" href="#/my-bookings">${t('conf.mine')}</a></div></div></div>`);
+}
+
+/* ======================================================================
+           MY BOOKINGS
+           ====================================================================== */
+async function myBookingsPage() {
+          const my = navId; if (!requireRole(['Customer'])) return; loading();
+          let list; try { list = await api('/bookings/my'); } catch (e) { return errorView(e.message); }
+          if (my !== navId) return;
+          let tab = 'All';
+          const TABS = ['All', 'PendingPayment', 'Confirmed', 'Completed', 'Cancelled'];
+          page(`<div class="container"><div class="pagehead"><h1>${t('bk.title')}</h1><p class="muted">${t('bk.sub')}</p></div><div class="tabs" id="tabs"></div><div id="blist" style="padding-bottom:60px"></div></div>`);
+          function draw() {
+            $('#tabs').innerHTML = TABS.map(s => { const n = s === 'All' ? list.length : list.filter(b => b.bookingStatus === s).length; return `<button class="tab ${tab === s ? 'on' : ''}" data-tab="${s}" type="button">${s === 'All' ? t('bk.all') : stName(s)} <small>(${n})</small></button>`; }).join('');
+            const items = tab === 'All' ? list : list.filter(b => b.bookingStatus === tab);
+            $('#blist').innerHTML = items.length ? items.map(b => {
+              const canCancel = b.bookingStatus === 'PendingPayment' || (b.bookingStatus === 'Confirmed' && dstr(b.checkInDate) > todayStr());
+              return `<div class="bcard"><div class="bimg">${img(hotelImg({ imageUrl: b.hotelImageUrl, hotelId: b.hotelId }, 500), b.hotelName)}</div>
+              <div class="bmid"><h3>${esc(b.hotelName)}</h3><div class="muted s">📍 ${esc(tr('city', b.city))} · #${b.bookingId}</div>
+                <div>📅 ${fmtDate(b.checkInDate)} – ${fmtDate(b.checkOutDate)} · ${b.nights} ${t('common.nights')}</div>
+                <div class="rlist">${b.rooms.map(r => `<span class="chip">🛏️ ${esc(tr('rt', r.roomType))} #${esc(r.roomNumber)} · ${t('bk.guestsN', { n: r.numberOfGuests })}</span>`).join('')}</div>
+                ${b.transactionReference ? `<div class="muted s">${t('bk.ref')}: <span dir="ltr">${esc(b.transactionReference)}</span></div>` : ''}
+                ${b.bookingStatus === 'PendingPayment' ? `<div class="muted s" style="color:var(--warn)">⏳ ${t('bk.minLeft', { n: b.payWindowMinutesLeft ?? 0 })}</div>` : ''}</div>
+              <div class="bside"><div>${statusBadge(b.bookingStatus)}<div class="tot">${money(b.totalAmount)}</div></div>
+                <div class="btns">${b.bookingStatus === 'PendingPayment' ? `<a class="btn btn-gold btn-sm" href="#/checkout/${b.bookingId}">${t('bk.payNow')}</a>` : ''}
+                <a class="btn btn-outline btn-sm" href="#/hotel/${b.hotelId}">${t('bk.viewHotel')}</a>
+                ${canCancel ? `<button class="btn btn-danger btn-sm" data-cancel="${b.bookingId}" type="button">${t('bk.cancel')}</button>` : ''}</div></div></div>`;
+            }).join('') : emptyBox('🧳', t('bk.none'), t('bk.noneSub')) + `<div style="text-align:center"><a class="btn btn-gold" href="#/hotels">${t('nav.hotels')}</a></div>`;
+          }
+          draw();
+          $('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; draw(); } };
+          $('#blist').onclick = async e => {
+            const b = e.target.closest('[data-cancel]'); if (!b) return;
+            if (!await confirmBox(t('confirm.cancelBooking'))) return;
+            try { await api(`/bookings/${b.dataset.cancel}/cancel`, { method: 'POST' }); toast(t('bk.cancelled'), 'success'); list = await api('/bookings/my'); draw(); } catch (ex) { toast(ex.message, 'error'); }
+          };
+}
+
+/* ======================================================================
+           AUTH PAGES + PROFILE
+           ====================================================================== */
+function afterLogin(q) {
+          const r = role();
+          if (r === 'Admin') return go('/admin');
+          if (r === 'HotelManager') return go('/manager');
+          go(q?.next && q.next.startsWith('/') ? q.next : '/');
+}
+const authSide = () => `<div class="auth-img" style="--bgimg:url('${U('1542314831-068cd1dbfeeb', 1200)}')"><div><h2>${t('auth.slogan')}</h2><p>${t('auth.sloganSub')}</p></div></div>`;
+function loginPage(_, q) {
+          if (auth) return afterLogin(q);
+          page(`<div class="auth">${authSide()}<form class="auth-card" id="lf"><h2>${t('auth.welcome')}</h2><p class="muted">${t('auth.welcomeSub')}</p>
+            <label class="form" style="gap:6px">${t('auth.email')}<input class="field" type="email" id="lE" required autocomplete="username" dir="ltr"></label>
+            <label class="form" style="gap:6px">${t('auth.password')}<input class="field" type="password" id="lP" required autocomplete="current-password" dir="ltr"></label>
+            <div class="err" id="lErr"></div>
+            <button class="btn btn-gold btn-lg btn-block" id="lBtn" type="submit">${t('auth.login')}</button>
+            <div class="demo">${t('auth.demo')} <button type="button" data-d="customer@hotelhub.com|Customer@123">${roleName('Customer')}</button><button type="button" data-d="manager@hotelhub.com|Manager@123">${roleName('HotelManager')}</button><button type="button" data-d="admin@hotelhub.com|Admin@123">${roleName('Admin')}</button></div>
+            <p class="swap">${t('auth.noAcc')} <a href="#/register">${t('nav.register')}</a></p></form></div>`);
+          $$('[data-d]').forEach(b => b.onclick = () => { const [e, p] = b.dataset.d.split('|'); $('#lE').value = e; $('#lP').value = p; });
+          $('#lf').onsubmit = async e => {
+            e.preventDefault(); $('#lErr').textContent = ''; $('#lBtn').disabled = true;
+            try { const r = await api('/auth/login', { method: 'POST', body: { email: $('#lE').value.trim(), password: $('#lP').value } }); setAuth(r); toast(t('toast.welcome'), 'success'); renderNav(); afterLogin(q); }
+            catch (ex) { $('#lErr').textContent = ex.message; $('#lBtn').disabled = false; }
+          };
+}
+function registerPage(_, q) {
+          if (auth) return afterLogin(q);
+          page(`<div class="auth">${authSide()}<form class="auth-card" id="rf2"><h2>${t('auth.create')}</h2><p class="muted">${t('auth.createSub')}</p>
+            <label class="form" style="gap:6px">${t('auth.name')}<input class="field" id="rN" required></label>
+            <label class="form" style="gap:6px">${t('auth.email')}<input class="field" type="email" id="rE" required dir="ltr"></label>
+            <label class="form" style="gap:6px">${t('auth.phone')}<input class="field" id="rPh" dir="ltr" placeholder="07XXXXXXXX"></label>
+            <div class="grid2"><label class="form" style="gap:6px">${t('auth.password')}<input class="field" type="password" id="rP" minlength="6" required dir="ltr" placeholder="${t('auth.passMin')}"></label>
+            <label class="form" style="gap:6px">${t('auth.confirm')}<input class="field" type="password" id="rP2" required dir="ltr"></label></div>
+            <div class="err" id="rErr"></div>
+            <button class="btn btn-gold btn-lg btn-block" id="rBtn" type="submit">${t('auth.signup')}</button>
+            <p class="swap">${t('auth.haveAcc')} <a href="#/login">${t('nav.login')}</a></p></form></div>`);
+          $('#rf2').onsubmit = async e => {
+            e.preventDefault(); $('#rErr').textContent = '';
+            if ($('#rP').value !== $('#rP2').value) { $('#rErr').textContent = t('auth.mismatch'); return; }
+            $('#rBtn').disabled = true;
+            try { const r = await api('/auth/register', { method: 'POST', body: { fullName: $('#rN').value.trim(), email: $('#rE').value.trim(), password: $('#rP').value, phoneNumber: $('#rPh').value.trim() || null } }); setAuth(r); toast(t('toast.registered'), 'success'); renderNav(); afterLogin(q); }
+            catch (ex) { $('#rErr').textContent = ex.message; $('#rBtn').disabled = false; }
+          };
+}
+async function profilePage() {
+          const my = navId; if (!requireRole()) return; loading();
+          let u; try { u = await api('/auth/me'); } catch (e) { return errorView(e.message); }
+          if (my !== navId) return;
+          page(`<div class="container" style="max-width:820px"><div class="pagehead"><h1>${t('prof.title')}</h1></div>
+            <div class="box" style="margin-bottom:22px"><h3>${t('prof.info')}</h3><form class="form" id="pr">
+              <div class="grid2"><label>${t('auth.name')}<input class="field" name="n" value="${esc(u.fullName)}" required></label><label>${t('auth.phone')}<input class="field" name="p" dir="ltr" value="${esc(u.phoneNumber || '')}"></label></div>
+              <div class="grid2"><label>${t('auth.email')}<input class="field" value="${esc(u.email)}" disabled dir="ltr"></label><label>${t('prof.role')}<input class="field" value="${esc(roleName(u.role))}" disabled></label></div>
+              <div class="form-actions"><button class="btn btn-gold" type="submit">${t('common.save')}</button></div></form></div>
+            <div class="box" style="margin-bottom:60px"><h3>${t('prof.pass')}</h3><form class="form" id="pw"><div class="grid2">
+              <label>${t('prof.cur')}<input class="field" type="password" name="c" required dir="ltr"></label><label>${t('prof.new')}<input class="field" type="password" name="n" minlength="6" required dir="ltr"></label></div>
+              <div class="form-actions"><button class="btn btn-gold" type="submit">${t('common.save')}</button></div></form></div></div>`);
+          $('#pr').onsubmit = async e => {
+            e.preventDefault(); const f = e.target.elements;
+            try { const r = await api('/auth/me', { method: 'PUT', body: { fullName: f.n.value.trim(), phoneNumber: f.p.value.trim() || null } }); setAuth({ ...auth, fullName: r.fullName }); renderNav(); toast(t('prof.saved'), 'success'); } catch (ex) { toast(ex.message, 'error'); }
+          };
+          $('#pw').onsubmit = async e => {
+            e.preventDefault(); const f = e.target.elements;
+            try { await api('/auth/change-password', { method: 'POST', body: { currentPassword: f.c.value, newPassword: f.n.value } }); toast(t('prof.passChanged'), 'success'); e.target.reset(); } catch (ex) { toast(ex.message, 'error'); }
+          };
+}
+
+/* ======================================================================
+           MANAGER DASHBOARD  (hotel manager: HIS hotels only — admin can open it too)
+           ====================================================================== */
+async function managerPage(_, q) {
+          const my = navId; if (!requireRole(['HotelManager', 'Admin'])) return; loading();
+          let hotels, stats = null;
+          try { hotels = await api('/manager/hotels'); if (role() === 'HotelManager') stats = await api('/manager/stats'); } catch (e) { return errorView(e.message); }
+          if (my !== navId) return;
+          if (!hotels.length) return page(`<div class="container">${emptyBox('🏨', t('mgr.noHotels'), t('mgr.noHotelsSub'))}</div>`);
+          let cur = hotels.find(h => String(h.hotelId) === q.hotel) || hotels[0], tab = 'rooms';
+          page(`<div class="container"><div class="pagehead"><h1>${t('mgr.title')}</h1><p class="muted">${t('mgr.sub')}</p></div>
+            ${stats ? `<div class="stats">${statCard('🏨', t('mgr.hotels'), stats.hotels)}${statCard('🛏️', t('stat.rooms'), stats.rooms)}${statCard('📖', t('stat.bookings'), stats.bookings)}${statCard('✅', t('mgr.confirmed'), stats.confirmedBookings)}${statCard('💰', t('mgr.revenue'), money(stats.revenue))}</div>` : ''}
+            <div class="pills" id="pills"></div><div class="tabs" id="tabs"></div><div id="tbody" style="padding-bottom:60px"></div></div>`);
+          const body = $('#tbody');
+          function chrome() {
+            $('#pills').innerHTML = hotels.map(h => `<button class="pill ${h.hotelId === cur.hotelId ? 'on' : ''}" data-h="${h.hotelId}" type="button">${esc(h.hotelName)}</button>`).join('');
+            $('#tabs').innerHTML = [['rooms', 'mgr.rooms'], ['bookings', 'mgr.bookings'], ['info', 'mgr.info']].map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" data-t="${k}" type="button">${t(l)}</button>`).join('');
+          }
+          async function draw() {
+            chrome(); body.innerHTML = '<div class="loader" style="min-height:200px"><div class="spin"></div></div>';
+            try {
+              if (tab === 'rooms') {
+                const rooms = await api(`/manager/hotels/${cur.hotelId}/rooms`);
+                body.innerHTML = `<div class="toolbar"><h3>${esc(cur.hotelName)}</h3><button class="btn btn-gold btn-sm" data-add-room type="button">＋ ${t('mgr.addRoom')}</button></div>` +
+                  (rooms.length ? `<div class="table-wrap"><table class="tbl"><thead><tr><th></th><th>${t('tbl.number')}</th><th>${t('tbl.type')}</th><th>${t('tbl.capacity')}</th><th>${t('tbl.price')}</th><th>${t('tbl.available')}</th><th></th></tr></thead><tbody>${rooms.map(r => `<tr><td><img class="thumb" src="${esc(roomImg(r, 200))}" onerror="this.onerror=null;this.src=FALLBACK"></td><td><b>#${esc(r.roomNumber)}</b></td><td>${esc(tr('rt', r.roomType))}</td><td>👤 ${r.capacity}</td><td><b>${money(r.pricePerNight)}</b></td><td><span class="badge b-${r.isAvailable ? 'on' : 'off'}">${r.isAvailable ? t('common.yes') : t('common.no')}</span></td><td><button class="btn btn-sm btn-outline" data-edit-room='${esc(JSON.stringify(r))}' type="button">${t('common.edit')}</button></td></tr>`).join('')}</tbody></table></div>` : emptyBox('🛏️', t('mgr.noRooms')));
+              } else if (tab === 'bookings') {
+                body.innerHTML = bookingsTable(await api(`/manager/hotels/${cur.hotelId}/bookings`));
+              } else {
+                body.innerHTML = `<div class="box" style="max-width:780px">${hotelFormHtml(cur)}</div>`;
+                const form = $('#hf', body); bindHotelForm(form);
+                form.onsubmit = async e => {
+                  e.preventDefault();
+                  try { const upd = await api(`/manager/hotels/${cur.hotelId}`, { method: 'PUT', body: readHotelForm(form) }); const i = hotels.findIndex(h => h.hotelId === cur.hotelId); hotels[i] = upd; cur = upd; toast(t('mgr.saved'), 'success'); chrome(); } catch (ex) { toast(ex.message, 'error'); }
+                };
+              }
+            } catch (e) { body.innerHTML = emptyBox('⚠️', e.message); }
+          }
+          $('#pills').onclick = e => { const b = e.target.closest('[data-h]'); if (b) { cur = hotels.find(h => h.hotelId === +b.dataset.h); draw(); } };
+          $('#tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; draw(); } };
+          function roomModal(r) {
+            const m = openModal(r ? t('mgr.editRoom') : t('mgr.addRoom'), roomFormHtml(r || {}));
+            m.$('#rf').onsubmit = async e => {
+              e.preventDefault();
+              try {
+                const data = readRoomForm(e.target);
+                if (r) await api(`/manager/rooms/${r.roomId}`, { method: 'PUT', body: data });
+                else await api(`/manager/hotels/${cur.hotelId}/rooms`, { method: 'POST', body: data });
+                m.close(); toast(t('mgr.saved'), 'success'); draw();
+              } catch (ex) { toast(ex.message, 'error'); }
+            };
+          }
+          body.addEventListener('click', async e => {
+            if (e.target.closest('[data-add-room]')) return roomModal();
+            const er = e.target.closest('[data-edit-room]'); if (er) return roomModal(JSON.parse(er.dataset.editRoom));
+            const st = e.target.closest('[data-st]'); if (st && await changeBookingStatus('/manager', st)) draw();
+          });
+          draw();
+}
+
+/* ======================================================================
+           ADMIN CONTROL PANEL
+           ====================================================================== */
+async function adminPage() {
+          const my = navId; if (!requireRole(['Admin'])) return; loading();
+          let tab = 'overview';
+          page(`<div class="container"><div class="pagehead"><h1>${t('adm.title')}</h1><p class="muted">${t('adm.sub')}</p></div>
+            <div class="tabs" id="tabs"></div><div id="tbody" style="padding-bottom:60px"></div></div>`);
+          const body = $('#tbody');
+          const TABS = [['overview', 'adm.overview'], ['users', 'adm.users'], ['hotels', 'adm.hotels'], ['bookings', 'adm.bookings']];
+          async function draw() {
+            $('#tabs').innerHTML = TABS.map(([k, l]) => `<button class="tab ${tab === k ? 'on' : ''}" data-t="${k}" type="button">${t(l)}</button>`).join('');
+            body.innerHTML = '<div class="loader" style="min-height:200px"><div class="spin"></div></div>';
+            try {
+              if (tab === 'overview') {
+                const [s, bks] = await Promise.all([api('/admin/stats'), api('/admin/bookings')]);
+                if (my !== navId) return;
+                body.innerHTML = `<div class="stats">${statCard('👥', t('stat.users'), s.users)}${statCard('🏨', t('stat.hotels'), s.hotels)}${statCard('🛏️', t('stat.rooms'), s.rooms)}${statCard('📖', t('stat.bookings'), s.bookings)}${statCard('💰', t('stat.revenue'), money(s.revenue))}</div><h3 style="margin-bottom:14px">${t('adm.recent')}</h3>${bookingsTable(bks.slice(0, 6))}`;
+              } else if (tab === 'users') {
+                const users = await api('/admin/users');
+                body.innerHTML = `<div class="toolbar"><h3>${t('adm.users')} (${users.length})</h3><button class="btn btn-gold btn-sm" data-add-user type="button">＋ ${t('adm.addUser')}</button></div>
+                <div class="table-wrap"><table class="tbl"><thead><tr><th>#</th><th>${t('tbl.name')}</th><th>${t('tbl.email')}</th><th>${t('tbl.phone')}</th><th>${t('tbl.role')}</th><th>${t('common.status')}</th><th></th></tr></thead><tbody>
+                ${users.map(u => `<tr><td>${u.userId}</td><td><b>${esc(u.fullName)}</b></td><td dir="ltr">${esc(u.email)}</td><td dir="ltr">${esc(u.phoneNumber || '—')}</td><td><span class="badge b-Completed">${esc(roleName(u.role))}</span></td>
+                <td><span class="badge b-${u.isActive ? 'on' : 'off'}">${u.isActive ? t('adm.enable') : t('adm.disable')}</span></td>
+                <td>${u.userId === auth.userId ? `<span class="muted s">${t('adm.you')}</span>` : `<button class="btn btn-sm ${u.isActive ? 'btn-danger' : 'btn-outline'}" data-user="${u.userId}" data-active="${u.isActive ? 0 : 1}" type="button">${u.isActive ? t('adm.disable') : t('adm.enable')}</button>`}</td></tr>`).join('')}</tbody></table></div>`;
+              } else if (tab === 'hotels') {
+                const hotels = await api('/admin/hotels');
+                body.innerHTML = `<div class="toolbar"><h3>${t('adm.hotels')} (${hotels.length})</h3><button class="btn btn-gold btn-sm" data-add-hotel type="button">＋ ${t('adm.addHotel')}</button></div>
+                <div class="table-wrap"><table class="tbl"><thead><tr><th></th><th>${t('tbl.hotel')}</th><th>${t('tbl.city')}</th><th>★</th><th>${t('tbl.manager')}</th><th>${t('tbl.visible')}</th><th></th></tr></thead><tbody>
+                ${hotels.map(h => `<tr><td><img class="thumb" src="${esc(hotelImg(h, 200))}" onerror="this.onerror=null;this.src=FALLBACK"></td><td><b>${esc(h.hotelName)}</b><div class="muted s" dir="ltr">${esc(h.phone || '')}</div></td><td>${esc(tr('city', h.city))}</td><td class="gold">${h.starRating}★</td><td>${esc(h.managerName || '—')}</td>
+                <td><span class="badge b-${h.isActive ? 'on' : 'off'}">${h.isActive ? t('adm.show') : t('adm.hide')}</span></td>
+                <td><div class="acts"><button class="btn btn-sm btn-outline" data-edit-hotel='${esc(JSON.stringify(h))}' type="button">${t('common.edit')}</button><a class="btn btn-sm btn-outline" href="#/manager?hotel=${h.hotelId}">${t('adm.manageRooms')}</a><button class="btn btn-sm btn-danger" data-hotel="${h.hotelId}" data-active="${h.isActive ? 0 : 1}" type="button">${h.isActive ? t('adm.hide') : t('adm.show')}</button></div></td></tr>`).join('')}</tbody></table></div>`;
+              } else {
+                body.innerHTML = bookingsTable(await api('/admin/bookings'));
+              }
+            } catch (e) { body.innerHTML = emptyBox('⚠️', e.message); }
+          }
+          $('#tabs').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { tab = b.dataset.t; draw(); } };
+
+          function userModal() {
+            const m = openModal(t('adm.addUser'), `<form class="form" id="uf">
+              <label>${t('auth.name')}<input class="field" name="n" required></label>
+              <div class="grid2"><label>${t('auth.email')}<input class="field" type="email" name="e" dir="ltr" required></label><label>${t('auth.phone')}<input class="field" name="ph" dir="ltr"></label></div>
+              <div class="grid2"><label>${t('auth.password')}<input class="field" type="password" name="p" minlength="6" dir="ltr" required></label>
+              <label>${t('f.role')}<select class="field" name="r"><option value="HotelManager">${roleName('HotelManager')}</option><option value="Customer">${roleName('Customer')}</option><option value="Admin">${roleName('Admin')}</option></select></label></div>
+              <div class="form-actions"><button class="btn btn-gold" type="submit">${t('common.save')}</button></div></form>`);
+            m.$('#uf').onsubmit = async e => {
+              e.preventDefault(); const f = e.target.elements;
+              try { await api('/admin/users', { method: 'POST', body: { fullName: f.n.value.trim(), email: f.e.value.trim(), password: f.p.value, phoneNumber: f.ph.value.trim() || null, role: f.r.value } }); m.close(); toast(t('toast.created'), 'success'); draw(); } catch (ex) { toast(ex.message, 'error'); }
+            };
+          }
+          async function hotelModal(h) {
+            let users; try { users = await api('/admin/users'); } catch (e) { return toast(e.message, 'error'); }
+            const managers = users.filter(u => u.role === 'HotelManager' && u.isActive);
+            if (!managers.length) return toast(t('adm.noManagers'), 'error');
+            const m = openModal(h ? t('adm.editHotel') : t('adm.addHotel'), hotelFormHtml(h || {}, managers), { cls: 'wide' });
+            const form = m.$('#hf'); bindHotelForm(form);
+            form.onsubmit = async e => {
+              e.preventDefault();
+              try {
+                const data = readHotelForm(form);
+                if (h) await api(`/admin/hotels/${h.hotelId}`, { method: 'PUT', body: data }); else await api('/admin/hotels', { method: 'POST', body: data });
+                m.close(); toast(t('mgr.saved'), 'success'); draw();
+              } catch (ex) { toast(ex.message, 'error'); }
+            };
+          }
+          body.addEventListener('click', async e => {
+            if (e.target.closest('[data-add-user]')) return userModal();
+            if (e.target.closest('[data-add-hotel]')) return hotelModal();
+            const eh = e.target.closest('[data-edit-hotel]'); if (eh) return hotelModal(JSON.parse(eh.dataset.editHotel));
+            const u = e.target.closest('[data-user]');
+            if (u) { if (!await confirmBox(t('confirm.toggleUser'))) return; try { await api(`/admin/users/${u.dataset.user}/active`, { method: 'PUT', body: { isActive: u.dataset.active === '1' } }); toast(t('toast.updated'), 'success'); draw(); } catch (ex) { toast(ex.message, 'error'); } return; }
+            const h = e.target.closest('[data-hotel]');
+            if (h) { if (!await confirmBox(t('confirm.toggleHotel'))) return; try { await api(`/admin/hotels/${h.dataset.hotel}/active`, { method: 'PUT', body: { isActive: h.dataset.active === '1' } }); toast(t('toast.updated'), 'success'); draw(); } catch (ex) { toast(ex.message, 'error'); } return; }
+            const st = e.target.closest('[data-st]'); if (st && await changeBookingStatus('/admin', st)) draw();
+          });
+          draw();
+}
+
+/* ------------------------------------------------------------- start */
+applyLang();
+router();
+    </script>
+</body>
+</html>
